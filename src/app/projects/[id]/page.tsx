@@ -26,9 +26,11 @@ import {
   FileText,
   Flame,
   Gavel,
+  GitBranch,
   Globe,
   HandHeart,
   Image as ImageIcon,
+  Import,
   Languages,
   LayoutDashboard,
   LayoutGrid,
@@ -37,11 +39,15 @@ import {
   ListChecks,
   Lock,
   MapPin,
+  Monitor,
   Moon,
+  Palette,
   PenLine,
   Phone,
+  Play,
   Printer,
   RefreshCw,
+  ScrollText,
   Search,
   SearchX,
   Shirt,
@@ -49,15 +55,17 @@ import {
   Smartphone,
   Sparkles,
   Tags,
+  Terminal,
   Ticket,
   TriangleAlert,
   Wallet,
   WashingMachine,
+  Wrench,
   X,
   type LucideIcon,
 } from "lucide-react";
 import { projects } from "@/data/portfolio";
-import { GithubIcon } from "@/components/icons/BrandIcons";
+import { GithubIcon, MicrosoftIcon } from "@/components/icons/BrandIcons";
 import LiveDemoButton from "@/components/LiveDemoButton";
 
 interface PageProps {
@@ -110,6 +118,14 @@ const FEATURE_ICONS: [RegExp, LucideIcon][] = [
   [/lost/i, SearchX],
   [/whatsapp|call/i, Phone],
   [/categor/i, Tags],
+  [/taskbar/i, Monitor],
+  [/run control/i, Play],
+  [/import/i, Import],
+  [/tools/i, Wrench],
+  [/\bgit\b/i, GitBranch],
+  [/\blog\b/i, ScrollText],
+  [/\bcli\b/i, Terminal],
+  [/theme/i, Palette],
 ];
 
 const TECH_ICONS: [RegExp, LucideIcon][] = [
@@ -120,6 +136,7 @@ const TECH_ICONS: [RegExp, LucideIcon][] = [
   [/api/i, Globe],
   [/bluetooth/i, Bluetooth],
   [/geo|location/i, MapPin],
+  [/windows|wpf/i, Monitor],
 ];
 
 const techIcon = (name: string) =>
@@ -172,6 +189,8 @@ export default function ProjectDetailPage({ params }: PageProps) {
   };
   const activeCaption = project.screenshotDescription?.[activeImageIndex];
   const isStoreStyle = project.screenshotStyle === "store";
+  // Desktop apps ship 16:9 screenshots; phone apps ship 9:16
+  const isLandscape = project.screenshotOrientation === "landscape";
 
   return (
     <div className="w-full" style={{ "--tone": project.tone ?? "#0a2e0e" } as CSSProperties}>
@@ -221,13 +240,23 @@ export default function ProjectDetailPage({ params }: PageProps) {
             </p>
 
             {/* Primary actions */}
-            {(project.demoUrl || project.repoUrl) && (
+            {(project.demoUrl || project.storeUrl || project.repoUrl) && (
               <div className="mt-8 flex flex-wrap gap-4">
                 {project.demoUrl && (
                   <LiveDemoButton
                     demoUrl={project.demoUrl}
                     className="inline-flex items-center justify-center gap-2 rounded-[12px] bg-accent px-6 py-3.5 font-sans text-[16px] font-medium text-white transition hover:bg-accent/90"
                   />
+                )}
+                {project.storeUrl && (
+                  <a
+                    href={project.storeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-[12px] border border-border bg-canvas px-6 py-3.5 font-sans text-[16px] font-medium text-text transition hover:bg-surface-soft"
+                  >
+                    <MicrosoftIcon size={16} /> Microsoft Store
+                  </a>
                 )}
                 {project.repoUrl && (
                   <a
@@ -242,14 +271,25 @@ export default function ProjectDetailPage({ params }: PageProps) {
               </div>
             )}
 
-            {project.privacyUrl && (
-              <Link
-                href={project.privacyUrl}
-                className="mt-6 inline-flex items-center gap-1.5 font-sans text-[14px] text-accent-2 hover:underline"
-              >
-                <ShieldCheck size={16} /> Privacy Policy
-              </Link>
-            )}
+            {project.privacyUrl &&
+              (project.privacyUrl.startsWith("http") ? (
+                // External policy (e.g. PRIVACY.md in the app's GitHub repo) opens in a new tab
+                <a
+                  href={project.privacyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex items-center gap-1.5 font-sans text-[14px] text-accent-2 hover:underline"
+                >
+                  <ShieldCheck size={16} /> Privacy Policy
+                </a>
+              ) : (
+                <Link
+                  href={project.privacyUrl}
+                  className="mt-6 inline-flex items-center gap-1.5 font-sans text-[14px] text-accent-2 hover:underline"
+                >
+                  <ShieldCheck size={16} /> Privacy Policy
+                </Link>
+              ))}
           </div>
         </div>
 
@@ -285,14 +325,18 @@ export default function ProjectDetailPage({ params }: PageProps) {
                             setLightboxOpen(true);
                           }}
                           aria-label={`Open screenshot ${idx + 1}: ${project.screenshotDescription?.[idx] ?? ""}`}
-                          className="relative aspect-[9/16] w-[170px] flex-shrink-0 snap-start overflow-hidden rounded-[12px] border border-border bg-surface-soft sm:w-[190px]"
+                          className={`relative flex-shrink-0 snap-start overflow-hidden rounded-[12px] border border-border bg-surface-soft ${
+                            isLandscape
+                              ? "aspect-video w-full"
+                              : "aspect-[9/16] w-[170px] sm:w-[190px]"
+                          }`}
                         >
                           <Image
                             src={src}
                             alt={project.screenshotDescription?.[idx] ?? `Screenshot ${idx + 1}`}
                             fill
                             priority={idx < 3}
-                            sizes="190px"
+                            sizes={isLandscape ? "(min-width: 1024px) 560px, 100vw" : "190px"}
                             className="object-cover"
                           />
                         </motion.button>
@@ -310,7 +354,13 @@ export default function ProjectDetailPage({ params }: PageProps) {
                           key={dir}
                           type="button"
                           whileTap={{ scale: 0.9 }}
-                          onClick={() => stripRef.current?.scrollBy({ left: dir * 400, behavior: "smooth" })}
+                          onClick={() => {
+                            const strip = stripRef.current;
+                            if (!strip) return;
+                            // Landscape shows one screenshot per view, so step a full width (plus the gap)
+                            const step = isLandscape ? strip.clientWidth + 12 : 400;
+                            strip.scrollBy({ left: dir * step, behavior: "smooth" });
+                          }}
                           aria-label={dir < 0 ? "Scroll screenshots left" : "Scroll screenshots right"}
                           className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-canvas text-text active:bg-surface-strong"
                         >
@@ -360,7 +410,11 @@ export default function ProjectDetailPage({ params }: PageProps) {
                           exit={{ scale: 0.92, y: 16 }}
                           transition={{ type: "spring", stiffness: 300, damping: 30 }}
                           onClick={(e) => e.stopPropagation()}
-                          className="relative aspect-[9/16] h-[min(85vh,calc((100vw-2rem)*16/9))] overflow-hidden rounded-[16px] bg-[#0d1218]"
+                          className={`relative overflow-hidden rounded-[16px] bg-[#0d1218] ${
+                            isLandscape
+                              ? "aspect-video w-[min(calc(100vw-2rem),calc(85vh*16/9))] sm:w-[min(calc(100vw-10rem),calc(85vh*16/9))]"
+                              : "aspect-[9/16] h-[min(85vh,calc((100vw-2rem)*16/9))]"
+                          }`}
                         >
                           <AnimatePresence initial={false} custom={direction}>
                             <motion.div
@@ -385,7 +439,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
                                 alt={activeCaption ?? `Screenshot ${activeImageIndex + 1}`}
                                 fill
                                 draggable={false}
-                                sizes="(min-width: 640px) 480px, 100vw"
+                                sizes={isLandscape ? "100vw" : "(min-width: 640px) 480px, 100vw"}
                                 className="pointer-events-none object-cover"
                               />
                             </motion.div>

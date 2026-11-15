@@ -13,6 +13,21 @@ export function GithubIcon({ size = 16, className = "" }: { size?: number; class
   );
 }
 
+export function MicrosoftIcon({ size = 16, className = "" }: { size?: number; className?: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M2 2h9.5v9.5H2V2Zm10.5 0H22v9.5h-9.5V2ZM2 12.5h9.5V22H2v-9.5Zm10.5 0H22V22h-9.5v-9.5Z" />
+    </svg>
+  );
+}
+
 export function LinkedinIcon({ size = 16, className = "" }: { size?: number; className?: string }) {
   return (
     <svg

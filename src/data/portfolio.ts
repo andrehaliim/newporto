@@ -567,6 +567,110 @@ export const projects = [
     featured: false,
     isPersonal: true
   },
+  {
+    id: "proj-6",
+    name: "statefulbar",
+    // Accent tone sampled from the screenshot frames, used for icon tiles on the detail page
+    tone: "#103a63",
+    title: "StatefulBar — Flutter Taskbar Widget for Windows",
+    description:
+      "A Windows taskbar widget that replaces Android Studio's run toolbar for Flutter: pick a device, run, hot reload and stop without opening the IDE.",
+    overview: [
+      "Running and debugging a Flutter app usually means keeping a full IDE open, and on a Windows PC with little RAM that alone can make everything else slow. StatefulBar moves Run, Hot reload and Stop into a small taskbar widget that uses about 30 to 40 MB of memory when idle. With the IDE closed, the code can live in any lighter editor and the PC keeps that memory for everything else. It works with any Flutter project.",
+      "Most of the work went into living inside the taskbar. The widget docks next to the tray on any monitor and follows the Windows theme, and when the taskbar fills up it switches to a smaller size. Behind the buttons it runs flutter run in machine mode and reads the app's logs from the Dart VM service, so it can tell when a reload failed and point to the error. A small command line tool, sbar, talks to the widget over a named pipe. Terminals and AI agents such as Claude Code use it to hot reload and read errors without starting a second copy of the app.",
+      "StatefulBar is a solo project written in C# with WPF on .NET. It is open source under the MIT license, collects no data, and ships as a Windows installer on GitHub Releases."
+    ],
+    image: "/projects/statefulbar/logo.png",
+    screenshotStyle: "store",
+    // Desktop screenshots are 16:9, so the gallery shows them wide instead of as phone frames
+    screenshotOrientation: "landscape",
+    screenshots: [
+      "/projects/statefulbar/store/01_widget.png",
+      "/projects/statefulbar/store/02_cli.png",
+      "/projects/statefulbar/store/03_log.png",
+      "/projects/statefulbar/store/04_devices.png",
+      "/projects/statefulbar/store/05_git.png",
+      "/projects/statefulbar/store/06_tools.png",
+      "/projects/statefulbar/store/07_sizes.png",
+      "/projects/statefulbar/store/08_menu.png"
+    ],
+    screenshotDescription: [
+      "Flutter in your taskbar",
+      "Ready for AI agents",
+      "Find the error fast",
+      "Every device, one click",
+      "Review, commit, push",
+      "Flutter tools, one click",
+      "Fits any taskbar",
+      "Make it yours"
+    ],
+    descriptionPoints: [
+      "Lives in the Taskbar — Docks into the Windows 10 and 11 taskbar next to the clock, on any monitor, and stays out of the way while you code.",
+      "Run Controls — Pick the project, git branch, run configuration and device from chips on the widget, then Run, Hot reload, Hot restart and Stop.",
+      "Devices & Emulators — Lists connected devices and starts Android emulators straight from the device list.",
+      "Imports IDE Configs — Reads run configurations from Android Studio and VS Code, and runs projects through fvm when they use it.",
+      "Flutter Tools — Pub get, clean, build_runner and doctor in one click, with the output going to the log.",
+      "Git Built In — Fetch, pull, push, commit and switch branches, and review the diff of changed files before committing.",
+      "Log Window — Search the log, show errors only, and jump to the next error.",
+      "sbar CLI for AI Agents — Terminals and agents like Claude Code, Codex and Cursor can hot reload and read errors with the sbar command.",
+      "Sizes & Themes — Full, Compact or Buttons only, with light and dark themes and an adjustable background opacity."
+    ],
+    componentsUsed: [
+      {
+        name: ".NET 10 & WPF",
+        type: "Desktop UI Framework",
+        url: "https://learn.microsoft.com/dotnet/desktop/wpf/"
+      },
+      {
+        name: "Win32 API",
+        type: "Taskbar Docking & Multi-monitor Placement",
+        url: "https://learn.microsoft.com/windows/win32/api/"
+      },
+      {
+        name: "flutter run --machine",
+        type: "Flutter Daemon Protocol (Run & Hot Reload)",
+        url: "https://github.com/flutter/flutter/blob/master/packages/flutter_tools/doc/daemon.md"
+      },
+      {
+        name: "Dart VM Service",
+        type: "App Log & Error Reading",
+        url: "https://github.com/dart-lang/sdk/blob/main/runtime/vm/service/service.md"
+      },
+      {
+        name: "Named Pipes",
+        type: "sbar CLI ↔ Widget Communication",
+        url: "https://learn.microsoft.com/windows/win32/ipc/named-pipes"
+      },
+      {
+        name: "GitHub Releases API",
+        type: "Daily Update Check",
+        url: "https://docs.github.com/rest/releases/releases"
+      },
+      {
+        name: "Inno Setup",
+        type: "Windows Installer",
+        url: "https://jrsoftware.org/isinfo.php"
+      },
+      {
+        name: "MSIX",
+        type: "Microsoft Store Packaging",
+        url: "https://learn.microsoft.com/windows/msix/overview"
+      },
+      {
+        name: "xUnit",
+        type: "Unit Testing",
+        url: "https://xunit.net/"
+      }
+    ],
+    tech: ["C#", ".NET", "WPF", "Windows"],
+    demoUrl: "/api/download/andrehaliim/statefulbar",
+    repoUrl: "https://github.com/andrehaliim/statefulbar",
+    // Microsoft Store listing is still in certification: replace null with the store link once it's live
+    storeUrl: null as string | null,
+    privacyUrl: "https://github.com/andrehaliim/statefulbar/blob/main/PRIVACY.md",
+    featured: false,
+    isPersonal: true
+  },
 ];
 
 export const experience = [
