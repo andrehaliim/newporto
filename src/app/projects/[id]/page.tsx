@@ -249,11 +249,12 @@ export default function ProjectDetailPage({ params }: PageProps) {
                   />
                 )}
                 {project.storeUrl && (
+                  // The store listing is the primary download, so it takes the accent style
                   <a
                     href={project.storeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-[12px] border border-border bg-canvas px-6 py-3.5 font-sans text-[16px] font-medium text-text transition hover:bg-surface-soft"
+                    className="inline-flex items-center justify-center gap-2 rounded-[12px] bg-accent px-6 py-3.5 font-sans text-[16px] font-medium text-white transition hover:bg-accent/90"
                   >
                     <MicrosoftIcon size={16} /> Microsoft Store
                   </a>

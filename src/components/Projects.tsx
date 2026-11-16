@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Download, Info } from "lucide-react";
 import { projects } from "@/data/portfolio";
 import SectionLabel from "./SectionLabel";
-import { GithubIcon } from "./icons/BrandIcons";
+import { GithubIcon, MicrosoftIcon } from "./icons/BrandIcons";
 import LiveDemoButton from "./LiveDemoButton";
 import ProjectTypeSwiper from "./ProjectTypeSwiper";
 
@@ -78,6 +78,16 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
             <Info size={14} /> Detail
           </Link>
           <div className="flex items-center gap-4">
+            {project.storeUrl && (
+              <a
+                href={project.storeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-sans font-medium text-text-muted hover:text-text transition-colors"
+              >
+                <MicrosoftIcon size={14} /> Store
+              </a>
+            )}
             {project.demoUrl && (
               <LiveDemoButton
                 demoUrl={project.demoUrl}

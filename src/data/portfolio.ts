@@ -578,7 +578,7 @@ export const projects = [
     overview: [
       "Running and debugging a Flutter app usually means keeping a full IDE open, and on a Windows PC with little RAM that alone can make everything else slow. StatefulBar moves Run, Hot reload and Stop into a small taskbar widget that uses about 30 to 40 MB of memory when idle. With the IDE closed, the code can live in any lighter editor and the PC keeps that memory for everything else. It works with any Flutter project.",
       "Most of the work went into living inside the taskbar. The widget docks next to the tray on any monitor and follows the Windows theme, and when the taskbar fills up it switches to a smaller size. Behind the buttons it runs flutter run in machine mode and reads the app's logs from the Dart VM service, so it can tell when a reload failed and point to the error. A small command line tool, sbar, talks to the widget over a named pipe. Terminals and AI agents such as Claude Code use it to hot reload and read errors without starting a second copy of the app.",
-      "StatefulBar is a solo project written in C# with WPF on .NET. It is open source under the MIT license, collects no data, and ships as a Windows installer on GitHub Releases."
+      "StatefulBar is a solo project written in C# with WPF on .NET. It is open source under the MIT license, collects no data, and is available on the Microsoft Store, with a Windows installer also on GitHub Releases."
     ],
     image: "/projects/statefulbar/logo.png",
     screenshotStyle: "store",
@@ -643,7 +643,7 @@ export const projects = [
       },
       {
         name: "GitHub Releases API",
-        type: "Daily Update Check",
+        type: "Update Check (GitHub Installer Build)",
         url: "https://docs.github.com/rest/releases/releases"
       },
       {
@@ -653,7 +653,7 @@ export const projects = [
       },
       {
         name: "MSIX",
-        type: "Microsoft Store Packaging",
+        type: "Microsoft Store Packaging & Automatic Updates",
         url: "https://learn.microsoft.com/windows/msix/overview"
       },
       {
@@ -663,10 +663,10 @@ export const projects = [
       }
     ],
     tech: ["C#", ".NET", "WPF", "Windows"],
-    demoUrl: "/api/download/andrehaliim/statefulbar",
+    // Downloads go through the Microsoft Store; the GitHub installer is only reachable from the repository
+    demoUrl: null,
     repoUrl: "https://github.com/andrehaliim/statefulbar",
-    // Microsoft Store listing is still in certification: replace null with the store link once it's live
-    storeUrl: null as string | null,
+    storeUrl: "https://apps.microsoft.com/detail/9PK75924K9WT?cid=DevShareMCLPCS",
     privacyUrl: "https://github.com/andrehaliim/statefulbar/blob/main/PRIVACY.md",
     featured: false,
     isPersonal: true
