@@ -65,7 +65,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { projects } from "@/data/portfolio";
-import { GithubIcon, MicrosoftIcon } from "@/components/icons/BrandIcons";
+import { GithubIcon, getStoreBrand } from "@/components/icons/BrandIcons";
 import LiveDemoButton from "@/components/LiveDemoButton";
 
 interface PageProps {
@@ -191,6 +191,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
   const isStoreStyle = project.screenshotStyle === "store";
   // Desktop apps ship 16:9 screenshots; phone apps ship 9:16
   const isLandscape = project.screenshotOrientation === "landscape";
+  const store = project.storeUrl ? getStoreBrand(project.storeUrl) : null;
 
   return (
     <div className="w-full" style={{ "--tone": project.tone ?? "#0a2e0e" } as CSSProperties}>
@@ -248,7 +249,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
                     className="inline-flex items-center justify-center gap-2 rounded-[12px] bg-accent px-6 py-3.5 font-sans text-[16px] font-medium text-white transition hover:bg-accent/90"
                   />
                 )}
-                {project.storeUrl && (
+                {project.storeUrl && store && (
                   // The store listing is the primary download, so it takes the accent style
                   <a
                     href={project.storeUrl}
@@ -256,7 +257,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 rounded-[12px] bg-accent px-6 py-3.5 font-sans text-[16px] font-medium text-white transition hover:bg-accent/90"
                   >
-                    <MicrosoftIcon size={16} /> Microsoft Store
+                    <store.Icon size={16} /> {store.name}
                   </a>
                 )}
                 {project.repoUrl && (
@@ -713,22 +714,14 @@ export default function ProjectDetailPage({ params }: PageProps) {
                 {/* div instead of p: the global p rule would override size and line-height */}
                 <div className="space-y-4">
                   {(Array.isArray(project.overview) ? project.overview : [project.overview]).map(
-                    (paragraph, index) =>
-                      index === 0 ? (
-                        <div
-                          key={index}
-                          className="font-sans text-[16px] leading-[1.6] text-text break-words"
-                        >
-                          {paragraph}
-                        </div>
-                      ) : (
-                        <div
-                          key={index}
-                          className="font-sans text-[14px] leading-[1.7] text-text-body break-words"
-                        >
-                          {paragraph}
-                        </div>
-                      )
+                    (paragraph, index) => (
+                      <div
+                        key={index}
+                        className="font-sans text-[16px] leading-[1.6] text-text break-words"
+                      >
+                        {paragraph}
+                      </div>
+                    )
                   )}
                 </div>
               </div>

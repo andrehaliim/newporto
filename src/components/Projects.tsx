@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Download, Info } from "lucide-react";
+import { ExternalLink, Info } from "lucide-react";
 import { projects } from "@/data/portfolio";
 import SectionLabel from "./SectionLabel";
-import { GithubIcon, MicrosoftIcon } from "./icons/BrandIcons";
+import { GithubIcon, getStoreBrand } from "./icons/BrandIcons";
 import LiveDemoButton from "./LiveDemoButton";
 import ProjectTypeSwiper from "./ProjectTypeSwiper";
 
@@ -25,6 +25,8 @@ const projectGroups = [
 ];
 
 function ProjectCard({ project }: { project: (typeof projects)[number] }) {
+  const StoreIcon = project.storeUrl ? getStoreBrand(project.storeUrl).Icon : null;
+
   return (
     <article
       className="group flex flex-col overflow-hidden rounded-[10px] border border-border bg-canvas transition-shadow hover:shadow-sm"
@@ -78,14 +80,14 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
             <Info size={14} /> Detail
           </Link>
           <div className="flex items-center gap-4">
-            {project.storeUrl && (
+            {project.storeUrl && StoreIcon && (
               <a
                 href={project.storeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 font-sans font-medium text-text-muted hover:text-text transition-colors"
               >
-                <MicrosoftIcon size={14} /> Store
+                <StoreIcon size={14} /> Store
               </a>
             )}
             {project.demoUrl && (
@@ -93,7 +95,7 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
                 demoUrl={project.demoUrl}
                 className="inline-flex items-center gap-1.5 font-sans font-medium text-text-muted hover:text-text transition-colors"
               >
-                <Download size={14} /> Download
+                <ExternalLink size={14} /> Demo
               </LiveDemoButton>
             )}
             {project.repoUrl && (

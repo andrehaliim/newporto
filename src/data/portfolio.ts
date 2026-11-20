@@ -352,9 +352,9 @@ export const projects = [
     description:
       "An all-in-one Islamic app for prayer times and tracking, the Quran with audio, Qibla, dhikr, Hijri calendar and zakat.",
     overview: [
-      "Deenly started from a simple frustration: switching between separate apps every day for prayer times, the Quran and dhikr. So it was built as one calm app that brings daily worship together in one place.",
-      "The real challenge wasn't the screens, it was staying reliable while the app is closed. Prayer times are cached on the device so they work offline, background jobs keep the schedule and the home screen widget up to date without opening the app, and reminders still arrive on time. Values like zakat thresholds come from a remote config, so they can change without shipping an update.",
-      "Designed, built and maintained solo with Flutter, Deenly is open-source under the MIT license and released as an Android app through GitHub Releases."
+      "Deenly began with the everyday frustrations of using Muslim apps. Prayer times, the Quran and dhikr usually live in separate apps. Many of the popular ones show so many ads that it is hard to worship in peace, and some ask for an account or track how you use them. Deenly brings everything together in one calm app. It has no ads and no accounts, and it does not track you.",
+      "The app is built around the daily prayers. Deenly shows accurate times for your location or any city you choose, plays the adhan, and lets you tick off each prayer and look back at your history. Around that sit the Quran with translation and verse by verse audio, a Qibla compass with a list of nearby mosques, morning and evening dhikr, daily duas and a digital tasbih. It also covers what comes up less often: a Hijri calendar with holidays and sunnah fasting days, and zakat calculators that use today's gold and silver prices.",
+      "I built Deenly on my own and I still maintain it, so every bug report and suggestion reaches me directly. It is on Google Play for Android. Give it a try, and if something is missing, tell me through the contact form on this site."
     ],
     image: "/projects/deenly/logo.png",
     // Store-style preview screenshots
@@ -452,8 +452,9 @@ export const projects = [
       }
     ],
     tech: ["Flutter", "Dart", "SQLite", "REST API", "Android"],
-    demoUrl: "/api/download/andrehaliim/deenly",
-    repoUrl: "https://github.com/andrehaliim/deenly",
+    demoUrl: null,
+    repoUrl: null,
+    storeUrl: "https://play.google.com/store/apps/details?id=com.andrehaliim.deenly",
     privacyUrl: "/projects/deenly/privacy",
     featured: false,
     isPersonal: true
@@ -467,9 +468,9 @@ export const projects = [
     description:
       "A personal laundry tracker that catalogs your clothes and checks every item in and out, so nothing goes missing.",
     overview: [
-      "Laundryan started from a simple frustration: sending clothes to the laundry and only realizing days later that a shirt or a pair of socks never came back. So it was built as a simple app that keeps track of every piece from drop-off to pickup.",
-      "The real challenge wasn't the screens, it was keeping the numbers right. Each drop-off is saved as a session linked to the wardrobe in a local SQLite database, so the app always knows what is at home, in the wash or missing, and it all works offline. On pickup, a checklist marks each piece as returned, lost or swapped, and if something is missing the app writes the WhatsApp message to the laundry for you. Reminders follow the device's timezone, so they arrive before the laundry is ready.",
-      "Designed, built and maintained solo with Flutter, Laundryan is open-source under the MIT license and released as an Android app through GitHub Releases."
+      "Laundryan began with the small frustrations of using a laundry service. A shirt goes missing and you only notice days later, or someone else's socks come back in your bag. The receipt usually shows only the weight, so nobody can say which pieces went in. The app records every item you drop off and checks each one back in when you pick it up.",
+      "It keeps a wardrobe catalog, saves each drop-off as a session and checks every piece back in at pickup as returned, lost or swapped. All of it lives in a local SQLite database, so the app always knows what is at home, in the wash or missing, and it works offline. If something is missing, it writes the WhatsApp message to the laundry for you, and reminders follow the device's timezone so they arrive before the laundry is ready.",
+      "This is my own project, and I keep it updated myself. If you have ever lost a sock to the laundry, download it from Google Play and try it on your next load."
     ],
     image: "/projects/laundryan/logo.png",
     screenshotStyle: "store",
@@ -561,8 +562,9 @@ export const projects = [
       }
     ],
     tech: ["Flutter", "Dart", "SQLite", "Android"],
-    demoUrl: "/api/download/andrehaliim/laundryan",
-    repoUrl: "https://github.com/andrehaliim/laundryan",
+    demoUrl: null,
+    repoUrl: null,
+    storeUrl: "https://play.google.com/store/apps/details?id=com.andrehaliim.laundryan",
     privacyUrl: "/projects/laundryan/privacy",
     featured: false,
     isPersonal: true

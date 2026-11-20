@@ -1,4 +1,4 @@
-import { ExternalLink, Download } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 
 interface LiveDemoButtonProps {
   demoUrl?: string | null;
@@ -9,22 +9,11 @@ interface LiveDemoButtonProps {
 export default function LiveDemoButton({ demoUrl, className, children }: LiveDemoButtonProps) {
   if (!demoUrl) return null;
 
-  // Internal /api/download/... routes redirect to the latest release asset
-  const isDownload = demoUrl.startsWith("/api/download/");
-
   return (
-    <a
-      href={demoUrl}
-      target={isDownload ? undefined : "_blank"}
-      rel="noopener noreferrer"
-      className={className}
-    >
-      {children ? (
-        children
-      ) : (
+    <a href={demoUrl} target="_blank" rel="noopener noreferrer" className={className}>
+      {children ?? (
         <>
-          {isDownload ? <Download size={16} /> : <ExternalLink size={16} />}
-          {isDownload ? "Download" : "Live Demo"}
+          <ExternalLink size={16} /> Live Demo
         </>
       )}
     </a>
