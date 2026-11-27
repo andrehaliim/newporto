@@ -279,15 +279,31 @@ export const projects = [
       "With this flow, inspections become faster, more accurate, and automatically documented — admins can act on issues as soon as they're found, without waiting for a manual report, while minimizing the risk of invalid or inaccurate field data."
     ],
     image: "/projects/fika/logo.png",
-    screenshots: "/projects/fika",
-    screenshotCount: 6,
+    // Store-style preview screenshots
+    screenshotStyle: "store",
+    screenshots: [
+      "/projects/fika/store/01_home.png",
+      "/projects/fika/store/02_schedule.png",
+      "/projects/fika/store/03_question.png",
+      "/projects/fika/store/04_photo.png",
+      "/projects/fika/store/05_issue_report.png",
+      "/projects/fika/store/06_checklist.png",
+      "/projects/fika/store/07_summary.png",
+      "/projects/fika/store/08_issues.png",
+      "/projects/fika/store/09_issue_detail.png",
+      "/projects/fika/store/10_dark.png"
+    ],
     screenshotDescription: [
-      "Field Officer Login",
-      "Dashboard",
-      "Question Answer",
-      "Confirmation Page",
-      "Issues Page",
-      "Setting Page"
+      "Your day at a glance",
+      "Never miss an audit",
+      "Answer in a single tap",
+      "Photo proof on the spot",
+      "Report issues as you go",
+      "Nothing left unanswered",
+      "Sign off and check out",
+      "Track every issue",
+      "Follow up until closed",
+      "Easy on the eyes"
     ],
     descriptionPoints: [
       "Dynamic Questionnaire Engine — Inspection forms are built dynamically with 3 question types: multiple choice, numeric input, and yes/no, displayed sequentially using PageView.builder.",
