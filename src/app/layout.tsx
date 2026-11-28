@@ -8,7 +8,8 @@ export const metadata: Metadata = {
 
 // Runs while the HTML is parsed, so the saved (or system) theme is on <html>
 // before the first paint. ThemeToggle writes the same "theme" key.
-const themeScript = `(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})()`;
+// It also skips the hero intro when HeroIntro already played it this session.
+const themeScript = `(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.setAttribute("data-theme",t);try{if(sessionStorage.getItem("hero-intro"))d.setAttribute("data-intro","done")}catch(e){}})()`;
 
 export default function RootLayout({
   children,

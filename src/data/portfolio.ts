@@ -9,9 +9,9 @@ export const profile = {
   tagline:
     "From idea to production, I build, lead, and ship.",
   location: "Bandung, Indonesia",
+  status: "Open to work",
   email: "Email",
   photo: "/photo.svg",
-  photo2: "/photo2.jpg",
   cvURL: "https://docs.google.com/document/d/1Yhk5RqckFqxK6kJyHU0w1hS2Bb2ffZL2nAXczlpAd3w/export?format=pdf",
   socials: {
     github: "https://github.com/andrehaliim",
@@ -673,6 +673,13 @@ export const projects = [
     featured: false,
     isPersonal: true
   },
+];
+
+// Short facts shown under the hero buttons
+export const heroHighlights = [
+  { value: "5+ years", label: "building mobile apps" },
+  { value: `${projects.length} projects`, label: "featured below" },
+  { value: "Mobile Dev", label: "Infonet Global Tech" },
 ];
 
 export const experience = [
