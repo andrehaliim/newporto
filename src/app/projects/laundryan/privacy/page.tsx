@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const APP_NAME = "Laundryan";
 const DEVELOPER = "PT Andre Haliim Studio";
@@ -199,13 +200,16 @@ export default function LaundryanPrivacyPage() {
               <span className="h-1.5 w-1.5 rounded-full bg-sig-coral" />
             </Link>
 
-            <Link
-              href="/projects/laundryan"
-              className="flex items-center gap-2 font-sans text-[14px] font-medium text-text-muted hover:text-text transition-colors"
-            >
-              <ArrowLeft size={16} />
-              <span>Back to {APP_NAME}</span>
-            </Link>
+            <div className="flex items-center gap-4">
+              <Link
+                href="/projects/laundryan"
+                className="flex items-center gap-2 font-sans text-[14px] font-medium text-text-muted hover:text-text transition-colors"
+              >
+                <ArrowLeft size={16} />
+                <span>Back to {APP_NAME}</span>
+              </Link>
+              <ThemeToggle />
+            </div>
           </div>
         </div>
       </header>
@@ -233,7 +237,7 @@ export default function LaundryanPrivacyPage() {
                   href={`#${policy.lang}`}
                   className={
                     i === 0
-                      ? "inline-flex items-center justify-center rounded-[12px] bg-accent px-6 py-3.5 font-sans text-[16px] font-medium text-white transition hover:bg-accent/90"
+                      ? "inline-flex items-center justify-center rounded-[12px] bg-accent px-6 py-3.5 font-sans text-[16px] font-medium text-on-accent transition hover:bg-accent/90"
                       : "inline-flex items-center justify-center rounded-[12px] border border-border bg-canvas px-6 py-3.5 font-sans text-[16px] font-medium text-text transition hover:bg-surface-soft"
                   }
                 >
@@ -335,7 +339,7 @@ export default function LaundryanPrivacyPage() {
           </div>
           <Link
             href="/projects/laundryan"
-            className="inline-flex items-center gap-2 rounded-[12px] bg-accent px-6 py-3.5 font-sans text-[16px] font-medium text-white transition hover:bg-accent/90"
+            className="inline-flex items-center gap-2 rounded-[12px] bg-accent px-6 py-3.5 font-sans text-[16px] font-medium text-on-accent transition hover:bg-accent/90"
           >
             <ArrowLeft size={16} /> View Project
           </Link>

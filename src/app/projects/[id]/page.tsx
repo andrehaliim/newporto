@@ -67,6 +67,7 @@ import {
 import { projects } from "@/data/portfolio";
 import { GithubIcon, getStoreBrand } from "@/components/icons/BrandIcons";
 import LiveDemoButton from "@/components/LiveDemoButton";
+import ThemeToggle from "@/components/ThemeToggle";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -210,13 +211,16 @@ export default function ProjectDetailPage({ params }: PageProps) {
               <span className="h-1.5 w-1.5 rounded-full bg-sig-coral" />
             </Link>
 
-            <Link
-              href="/#projects"
-              className="flex items-center gap-2 font-sans text-[14px] font-medium text-text-muted hover:text-text transition-colors"
-            >
-              <ArrowLeft size={16} />
-              <span>Back to Portfolio</span>
-            </Link>
+            <div className="flex items-center gap-4">
+              <Link
+                href="/#projects"
+                className="flex items-center gap-2 font-sans text-[14px] font-medium text-text-muted hover:text-text transition-colors"
+              >
+                <ArrowLeft size={16} />
+                <span>Back to Portfolio</span>
+              </Link>
+              <ThemeToggle />
+            </div>
           </div>
         </div>
       </header>
@@ -246,7 +250,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
                 {project.demoUrl && (
                   <LiveDemoButton
                     demoUrl={project.demoUrl}
-                    className="inline-flex items-center justify-center gap-2 rounded-[12px] bg-accent px-6 py-3.5 font-sans text-[16px] font-medium text-white transition hover:bg-accent/90"
+                    className="inline-flex items-center justify-center gap-2 rounded-[12px] bg-accent px-6 py-3.5 font-sans text-[16px] font-medium text-on-accent transition hover:bg-accent/90"
                   />
                 )}
                 {project.storeUrl && store && (
@@ -255,7 +259,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
                     href={project.storeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-[12px] bg-accent px-6 py-3.5 font-sans text-[16px] font-medium text-white transition hover:bg-accent/90"
+                    className="inline-flex items-center justify-center gap-2 rounded-[12px] bg-accent px-6 py-3.5 font-sans text-[16px] font-medium text-on-accent transition hover:bg-accent/90"
                   >
                     <store.Icon size={16} /> {store.name}
                   </a>
@@ -502,11 +506,11 @@ export default function ProjectDetailPage({ params }: PageProps) {
                       className="relative w-full max-w-[240px]"
                     >
                       {/* Side buttons */}
-                      <span className="absolute -left-[3px] top-[18%] h-8 w-[3px] rounded-l-sm bg-[#181d26]" />
-                      <span className="absolute -left-[3px] top-[28%] h-12 w-[3px] rounded-l-sm bg-[#181d26]" />
-                      <span className="absolute -right-[3px] top-[24%] h-16 w-[3px] rounded-r-sm bg-[#181d26]" />
+                      <span className="absolute -left-[3px] top-[18%] h-8 w-[3px] rounded-l-sm bg-device-frame" />
+                      <span className="absolute -left-[3px] top-[28%] h-12 w-[3px] rounded-l-sm bg-device-frame" />
+                      <span className="absolute -right-[3px] top-[24%] h-16 w-[3px] rounded-r-sm bg-device-frame" />
 
-                      <div className="rounded-[44px] bg-[#181d26] p-[9px] shadow-[0_24px_48px_-16px_rgba(24,29,38,0.35)]">
+                      <div className="rounded-[44px] bg-device-frame p-[9px] shadow-[0_24px_48px_-16px_rgba(24,29,38,0.35)]">
                         <div className="relative aspect-[9/19.5] w-full overflow-hidden rounded-[36px] bg-canvas">
                           <AnimatePresence initial={false} custom={direction}>
                             <motion.div
@@ -539,7 +543,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
                           </AnimatePresence>
 
                           {/* Dynamic island & home indicator */}
-                          <div className="pointer-events-none absolute left-1/2 top-2 z-10 h-[18px] w-[72px] -translate-x-1/2 rounded-full bg-[#181d26]" />
+                          <div className="pointer-events-none absolute left-1/2 top-2 z-10 h-[18px] w-[72px] -translate-x-1/2 rounded-full bg-device-frame" />
                           <div className="pointer-events-none absolute bottom-1.5 left-1/2 z-10 h-1 w-20 -translate-x-1/2 rounded-full bg-[#181d26]/30" />
                         </div>
                       </div>
@@ -589,7 +593,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
                                 initial={{ scaleX: 0 }}
                                 animate={{ scaleX: 1 }}
                                 transition={{ duration: 0.3 }}
-                                className="absolute inset-0 origin-left rounded-full bg-[#181d26]"
+                                className="absolute inset-0 origin-left rounded-full bg-text"
                               />
                             )}
                           </span>
@@ -626,7 +630,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
                           <motion.span
                             layoutId="thumb-indicator"
                             transition={{ type: "spring", stiffness: 400, damping: 34 }}
-                            className="absolute -inset-[3px] rounded-[8px] border-2 border-[#181d26]"
+                            className="absolute -inset-[3px] rounded-[8px] border-2 border-text"
                           />
                         )}
                       </motion.button>
@@ -696,7 +700,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
                         transition={{ duration: 0.3, delay: i * 0.05 }}
                         className="inline-flex items-center gap-2 rounded-[10px] border border-border bg-canvas py-1.5 pl-1.5 pr-3"
                       >
-                        <span className="flex h-6 w-6 items-center justify-center rounded-[6px] bg-[color-mix(in_srgb,var(--tone)_14%,white)] text-[var(--tone)]">
+                        <span className="flex h-6 w-6 items-center justify-center rounded-[6px] bg-[color-mix(in_srgb,var(--tone)_14%,var(--canvas))] text-[color-mix(in_srgb,var(--tone)_var(--tone-ink),white)]">
                           <TechIcon size={13} strokeWidth={2.25} />
                         </span>
                         <span className="font-sans text-[13px] font-medium text-text">{t}</span>
@@ -749,7 +753,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
                             disabled={!detail}
                             className="flex w-full items-center gap-3 px-4 py-3 text-left active:bg-surface-soft disabled:cursor-default"
                           >
-                            <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--tone)_14%,white)] text-[var(--tone)]">
+                            <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--tone)_14%,var(--canvas))] text-[color-mix(in_srgb,var(--tone)_var(--tone-ink),white)]">
                               <FeatureIcon size={14} strokeWidth={2.25} />
                             </span>
                             <span className="flex-1 font-sans text-[14px] font-medium leading-[1.4] text-text break-words">
@@ -800,7 +804,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
           </div>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-[12px] bg-accent px-6 py-3.5 font-sans text-[16px] font-medium text-white transition hover:bg-accent/90"
+            className="inline-flex items-center gap-2 rounded-[12px] bg-accent px-6 py-3.5 font-sans text-[16px] font-medium text-on-accent transition hover:bg-accent/90"
           >
             <ArrowLeft size={16} /> Back to Portfolio
           </Link>

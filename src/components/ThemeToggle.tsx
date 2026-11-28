@@ -1,70 +1,75 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Sun, Moon } from "lucide-react";
 
+type Theme = "light" | "dark";
+
+// The theme lives on <html data-theme>, set before paint by the inline script
+// in layout.tsx. Reading it from there keeps every toggle on the page in sync.
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+  return () => observer.disconnect();
+}
+
+function getSnapshot(): Theme {
+  return document.documentElement.getAttribute("data-theme") === "dark"
+    ? "dark"
+    : "light";
+}
+
+// The server can't know the visitor's theme, so it renders a placeholder.
+function getServerSnapshot(): Theme | null {
+  return null;
+}
+
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<"light" | "dark">("dark");
-  const [mounted, setMounted] = useState(false);
+  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-  useEffect(() => {
-    // Read initial theme on mount
-    const savedTheme = localStorage.getItem("theme");
-    const currentTheme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  if (theme === null) {
+    // Same size as the button, so nothing shifts once the theme is known
+    return <div className="h-8 w-8 rounded-lg border border-border" />;
+  }
 
-    if (savedTheme === "light" || (!savedTheme && currentTheme === "light")) {
-      setTheme("light");
-      document.documentElement.setAttribute("data-theme", "light");
-    } else {
-      setTheme("dark");
-      document.documentElement.removeAttribute("data-theme");
-    }
-    setMounted(true);
-  }, []);
+  const isDark = theme === "dark";
 
   const toggleTheme = () => {
-    if (theme === "dark") {
-      document.documentElement.setAttribute("data-theme", "light");
-      localStorage.setItem("theme", "light");
-      setTheme("light");
-    } else {
-      document.documentElement.removeAttribute("data-theme");
-      localStorage.setItem("theme", "dark");
-      setTheme("dark");
+    const next: Theme = isDark ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // Storage is blocked (e.g. private mode): the theme still switches for
+      // this page view, it just won't be remembered on the next visit.
     }
   };
 
-  if (!mounted) {
-    // Render placeholder with same layout size to prevent layout shifts
-    return (
-      <div className="w-8 h-8 rounded-lg border border-border bg-surface-2/30" />
-    );
-  }
-
-  const isLight = theme === "light";
-
   return (
     <button
+      type="button"
       onClick={toggleTheme}
-      className="relative w-8 h-8 flex items-center justify-center rounded-lg border border-border bg-surface-2/30 text-text-muted hover:text-text hover:bg-surface-2 hover:border-text-muted transition-all duration-300 overflow-hidden cursor-pointer focus:outline-none"
-      aria-label="Toggle theme"
+      className="relative flex h-8 w-8 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-border text-text-muted transition-colors duration-200 hover:bg-surface-soft hover:text-text"
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
     >
-      <div
-        className={`absolute transition-all duration-500 ease-out transform ${isLight
-            ? "rotate-0 scale-100 opacity-100"
-            : "rotate-90 scale-0 opacity-0"
-          }`}
+      {/* The icon shows the theme you'd switch to */}
+      <span
+        className={`absolute transition-all duration-500 ease-out ${
+          isDark ? "rotate-0 scale-100 opacity-100" : "rotate-90 scale-0 opacity-0"
+        }`}
       >
-        <Sun size={16} className="text-accent" />
-      </div>
-      <div
-        className={`absolute transition-all duration-500 ease-out transform ${isLight
-            ? "-rotate-90 scale-0 opacity-0"
-            : "rotate-0 scale-100 opacity-100"
-          }`}
+        <Sun size={16} />
+      </span>
+      <span
+        className={`absolute transition-all duration-500 ease-out ${
+          isDark ? "-rotate-90 scale-0 opacity-0" : "rotate-0 scale-100 opacity-100"
+        }`}
       >
-        <Moon size={16} className="text-accent-2" />
-      </div>
+        <Moon size={16} />
+      </span>
     </button>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
 
 const navItems = [
   { id: "home", label: "Home" },
@@ -27,24 +28,26 @@ export default function Navbar() {
             <span className="h-1.5 w-1.5 rounded-full bg-accent-pink" />
           </a>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-6">
-            {navItems.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className="relative py-1 font-sans text-[14px] font-medium text-text-muted hover:text-text transition-colors after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-bottom-right after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:origin-bottom-left hover:after:scale-x-100"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
+          <div className="flex items-center gap-3 md:gap-6">
+            {/* Desktop Navigation */}
+            <nav className="hidden md:flex items-center gap-6">
+              {navItems.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className="relative py-1 font-sans text-[14px] font-medium text-text-muted hover:text-text transition-colors after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-bottom-right after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:origin-bottom-left hover:after:scale-x-100"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
 
-          {/* Mobile Actions */}
-          <div className="flex items-center gap-4 md:hidden">
+            <ThemeToggle />
+
+            {/* Mobile menu button */}
             <button
               onClick={() => setOpen(!open)}
-              className="rounded-lg p-2 text-text-muted hover:bg-surface-soft hover:text-text focus:outline-none"
+              className="rounded-lg p-2 text-text-muted hover:bg-surface-soft hover:text-text focus:outline-none md:hidden"
               aria-label="Toggle menu"
             >
               {open ? <X size={20} /> : <Menu size={20} />}

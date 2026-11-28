@@ -85,7 +85,7 @@ export default function About() {
                         scale: 1.05,
                         transition: { duration: 0.15 },
                       }}
-                      className="rounded-[6px] border border-border bg-surface px-3 py-1.5 font-mono text-xs font-medium text-text-body cursor-default transition-colors duration-200 hover:border-accent hover:text-accent hover:shadow-[0_0_0_1px] hover:shadow-accent/20"
+                      className="rounded-[6px] border border-border bg-canvas px-3 py-1.5 font-mono text-xs font-medium text-text-body cursor-default transition-colors duration-200 hover:border-accent hover:text-accent hover:shadow-[0_0_0_1px] hover:shadow-accent/20"
                     >
                       {skill}
                     </motion.span>

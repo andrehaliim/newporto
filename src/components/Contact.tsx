@@ -123,7 +123,7 @@ export default function Contact() {
                       setIsOpen(true);
                     }
                   }}
-                  className="w-full sm:w-auto inline-flex justify-center items-center gap-2 rounded-[12px] bg-white text-text px-6 py-3.5 font-sans text-[16px] font-medium transition hover:bg-white/90 disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="w-full sm:w-auto inline-flex justify-center items-center gap-2 rounded-[12px] bg-white text-surface-dark px-6 py-3.5 font-sans text-[16px] font-medium transition hover:bg-white/90 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   <Mail size={16} />{" "}
                   {!isOpen

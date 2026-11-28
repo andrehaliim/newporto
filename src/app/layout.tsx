@@ -6,14 +6,24 @@ export const metadata: Metadata = {
   description: "Andre Haliim's Software Engineer Portfolio.",
 };
 
+// Runs while the HTML is parsed, so the saved (or system) theme is on <html>
+// before the first paint. ThemeToggle writes the same "theme" key.
+const themeScript = `(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})()`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html
+      lang="en"
+      data-theme="light"
+      className="h-full antialiased"
+      suppressHydrationWarning
+    >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link
           rel="preconnect"
           href="https://fonts.googleapis.com"
