@@ -99,7 +99,7 @@ export const projects = [
     id: "proj-1",
     name: "gts",
     // Accent tone sampled from the app UI, used for icon tiles on the detail page
-    tone: "#2b7fd4",
+    tone: "#00b2ea",
     title: "Gold Trading & Sales App",
     description: "An offline-first mobile app for recording gold trading transactions across a nationwide sales network.",
     overview: [
@@ -108,16 +108,31 @@ export const projects = [
       "The app speeds up transactions in the field, reduces the risk of human error in payment and receivables recording, keeps operating without internet access, and delivers instant reports and receipt printing via Bluetooth printer, all from a single mobile application."
     ],
     image: "/projects/gts/logo.png",
-    screenshots: "/projects/gts",
-    screenshotCount: 7,
+    // Store-style preview screenshots
+    screenshotStyle: "store",
+    screenshots: [
+      "/projects/gts/store/01_beranda.png",
+      "/projects/gts/store/02_penjualan.png",
+      "/projects/gts/store/03_pembayaran.png",
+      "/projects/gts/store/04_sinkronisasi.png",
+      "/projects/gts/store/05_piutang.png",
+      "/projects/gts/store/06_persediaan.png",
+      "/projects/gts/store/07_qr_pelanggan.png",
+      "/projects/gts/store/08_kartu_qr.png",
+      "/projects/gts/store/09_laporan.png",
+      "/projects/gts/store/10_komisi.png"
+    ],
     screenshotDescription: [
-      "Sales Login",
-      "Dashboard",
-      "Download Offline Data",
-      "New Sale",
-      "New Payment",
-      "Salesman Transaction Report",
-      "App Setting"
+      "Your sales at a glance",
+      "Record sales in seconds",
+      "Take payment in gold or rupiah",
+      "Keeps working offline",
+      "See what's overdue",
+      "Track the stock you carry",
+      "Find any customer fast",
+      "QR cards for customers",
+      "Daily report as PDF",
+      "Commission at a glance"
     ],
     descriptionPoints: [
       "Gold Trading Transaction Management — records purchases and sales with high-precision weight and price calculations",
