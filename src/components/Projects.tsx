@@ -1,6 +1,7 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink, Info } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { projects } from "@/data/portfolio";
 import SectionLabel from "./SectionLabel";
 import { GithubIcon, getStoreBrand } from "./icons/BrandIcons";
@@ -24,93 +25,75 @@ const projectGroups = [
   },
 ];
 
+// Secondary links sit above the full-card link, so they stay clickable
+const POSTER_LINK_CLASS =
+  "relative z-10 inline-flex items-center gap-1.5 font-sans text-[13px] font-medium text-white/70 transition-colors hover:text-white";
+
+// Poster card: the banner bleeds into a dark panel tinted with the app's tone.
+// The panel stays dark in both themes, so white text on it is intentional.
 function ProjectCard({ project }: { project: (typeof projects)[number] }) {
   const StoreIcon = project.storeUrl ? getStoreBrand(project.storeUrl).Icon : null;
+  const meta = [project.isPersonal ? "Personal" : "Office", ...project.tech.slice(0, 3)].join(" · ");
 
   return (
     <article
-      className="group flex flex-col overflow-hidden rounded-[10px] border border-border bg-canvas transition-shadow hover:shadow-sm"
+      style={{ "--tone": project.tone ?? "#0a2e0e" } as CSSProperties}
+      className="group relative isolate flex flex-col overflow-hidden rounded-[14px] bg-(--poster) shadow-[0_12px_32px_-18px_rgba(0,0,0,0.6)] transition duration-300 [--poster:color-mix(in_srgb,var(--tone)_28%,var(--surface-dark))] hover:-translate-y-1 hover:shadow-[0_24px_48px_-20px_rgba(0,0,0,0.7)]"
     >
-      <Link href={`/projects/${project.name}`} className="block">
-        {/* Card header bar */}
-        <div className="flex items-center gap-2 border-b border-border bg-surface-soft px-4 py-2.5 font-mono text-[11px] text-text-muted">
-          <span className="h-1.5 w-1.5 rounded-full bg-sig-coral/60" />
-          <span className="h-1.5 w-1.5 rounded-full bg-sig-yellow/60" />
-          <span className="h-1.5 w-1.5 rounded-full bg-sig-mint/60" />
-          <span className="ml-2 font-medium">{project.name}</span>
-        </div>
+      <div className="relative aspect-video w-full overflow-hidden">
+        <Image
+          src={project.image}
+          alt={`Banner ${project.title}`}
+          fill
+          sizes="(min-width: 640px) 50vw, 100vw"
+          className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
+        />
+        {/* Fades the banner into the panel so the title can overlap it */}
+        <div className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-b from-transparent via-(--poster)/85 via-60% to-(--poster)" />
+      </div>
 
-        <div className="relative aspect-video w-full overflow-hidden bg-surface-soft border-b border-border">
-          <Image
-            src={project.image}
-            alt={`Screenshot ${project.title}`}
-            fill
-            sizes="(min-width: 640px) 50vw, 100vw"
-            className="object-cover transition duration-500 group-hover:scale-[1.02]"
-          />
-        </div>
-      </Link>
-
-      <div className="flex flex-1 flex-col p-5">
-        <Link href={`/projects/${project.name}`} className="block group/title">
-          <h3 className="font-sans text-[18px] font-medium leading-[1.4] text-text group-hover/title:text-accent-2 transition-colors">
-            {project.title}
-          </h3>
-        </Link>
-        <p className="mt-2 text-[14px] leading-relaxed text-text-muted">
+      {/* div instead of h3/p: the global h3/p rules would override color and size */}
+      <div className="relative -mt-8 flex sm:-mt-14 flex-1 flex-col px-5 pb-5">
+        <div className="font-mono text-[11px] uppercase tracking-wider text-white/75">{meta}</div>
+        <h3 className="mt-2 font-sans text-[20px] font-medium leading-[1.3] text-white! break-words">
+          {project.title}
+        </h3>
+        <div className="mt-2 font-sans text-[14px] leading-[1.55] text-white/70 break-words">
           {project.description}
-        </p>
-
-        <div className="mt-4 mb-5 flex flex-wrap gap-1.5">
-          {project.tech.map((t) => (
-            <span
-              key={t}
-              className="rounded-[6px] border border-border px-2.5 py-0.5 font-mono text-[11px] text-text-muted bg-surface-soft"
-            >
-              {t}
-            </span>
-          ))}
         </div>
 
-        <div className="mt-auto pt-5 flex items-center justify-between text-[14px] border-t border-border/40">
-          <Link
-            href={`/projects/${project.name}`}
-            className="inline-flex items-center gap-1.5 font-sans font-medium text-text-muted hover:text-text transition-colors"
-          >
-            <Info size={14} /> Detail
-          </Link>
+        <div className="mt-auto flex items-center justify-between gap-4 pt-6">
+          <span className="inline-flex items-center gap-1.5 font-sans text-[14px] font-medium text-white">
+            View project
+            <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
+          </span>
           <div className="flex items-center gap-4">
             {project.storeUrl && StoreIcon && (
-              <a
-                href={project.storeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-sans font-medium text-text-muted hover:text-text transition-colors"
-              >
+              <a href={project.storeUrl} target="_blank" rel="noopener noreferrer" className={POSTER_LINK_CLASS}>
                 <StoreIcon size={14} /> Store
               </a>
             )}
             {project.demoUrl && (
-              <LiveDemoButton
-                demoUrl={project.demoUrl}
-                className="inline-flex items-center gap-1.5 font-sans font-medium text-text-muted hover:text-text transition-colors"
-              >
+              <LiveDemoButton demoUrl={project.demoUrl} className={POSTER_LINK_CLASS}>
                 <ExternalLink size={14} /> Demo
               </LiveDemoButton>
             )}
             {project.repoUrl && (
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-sans font-medium text-text-muted hover:text-text transition-colors"
-              >
+              <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className={POSTER_LINK_CLASS}>
                 <GithubIcon size={14} /> Code
               </a>
             )}
           </div>
         </div>
       </div>
+
+      {/* Covers the whole card so it opens the detail page; the outline is inset
+          because the card clips its overflow */}
+      <Link
+        href={`/projects/${project.name}`}
+        aria-label={`View project: ${project.title}`}
+        className="absolute inset-0 z-1 rounded-[14px] focus-visible:outline-2 focus-visible:-outline-offset-3 focus-visible:outline-accent-2"
+      />
     </article>
   );
 }
