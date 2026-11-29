@@ -82,6 +82,8 @@ const slideVariants: Variants = {
 
 const SWIPE_THRESHOLD = 60;
 
+const OVERVIEW_PARAGRAPH_CLASS = "font-sans text-[16px] leading-[1.6] text-text break-words";
+
 // Picks a key-feature icon from its title; first match wins, so order matters
 const FEATURE_ICONS: [RegExp, LucideIcon][] = [
   [/prayer times/i, Clock],
@@ -154,6 +156,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
   const [direction, setDirection] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [openFeature, setOpenFeature] = useState<number | null>(null);
+  const [overviewExpanded, setOverviewExpanded] = useState(false);
   const stripRef = useRef<HTMLDivElement>(null);
 
   if (!project) {
@@ -187,6 +190,10 @@ export default function ProjectDetailPage({ params }: PageProps) {
   // Desktop apps ship 16:9 screenshots; phone apps ship 9:16
   const isLandscape = project.screenshotOrientation === "landscape";
   const store = project.storeUrl ? getStoreBrand(project.storeUrl) : null;
+  // Only the first overview paragraph shows until "Show more" is tapped
+  const [overviewIntro, ...overviewRest] = Array.isArray(project.overview)
+    ? project.overview
+    : [project.overview];
 
   return (
     <div className="w-full" style={{ "--tone": project.tone ?? "#0a2e0e" } as CSSProperties}>
@@ -710,16 +717,45 @@ export default function ProjectDetailPage({ params }: PageProps) {
                   Overview
                 </h3>
                 {/* div instead of p: the global p rule would override size and line-height */}
-                <div className="space-y-4">
-                  {(Array.isArray(project.overview) ? project.overview : [project.overview]).map(
-                    (paragraph, index) => (
+                <div>
+                  <div className={OVERVIEW_PARAGRAPH_CLASS}>{overviewIntro}</div>
+
+                  {overviewRest.length > 0 && (
+                    <>
+                      {/* Collapsed with grid rows rather than unmounted, so the text stays
+                          in the page for search engines and the height can animate. */}
                       <div
-                        key={index}
-                        className="font-sans text-[16px] leading-[1.6] text-text break-words"
+                        id="overview-more"
+                        aria-hidden={!overviewExpanded}
+                        className={`grid transition-all duration-500 ease-in-out ${
+                          overviewExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                        }`}
                       >
-                        {paragraph}
+                        <div className="overflow-hidden">
+                          <div className="space-y-4 pt-4">
+                            {overviewRest.map((paragraph, index) => (
+                              <div key={index} className={OVERVIEW_PARAGRAPH_CLASS}>
+                                {paragraph}
+                              </div>
+                            ))}
+                          </div>
+                        </div>
                       </div>
-                    )
+
+                      <button
+                        type="button"
+                        onClick={() => setOverviewExpanded((open) => !open)}
+                        aria-expanded={overviewExpanded}
+                        aria-controls="overview-more"
+                        className="mt-3 inline-flex cursor-pointer items-center gap-1.5 font-sans text-[15px] font-medium text-accent-2 hover:underline"
+                      >
+                        {overviewExpanded ? "Show less" : "Show more"}
+                        <ChevronDown
+                          size={16}
+                          className={`transition-transform duration-300 ${overviewExpanded ? "rotate-180" : ""}`}
+                        />
+                      </button>
+                    </>
                   )}
                 </div>
               </div>
