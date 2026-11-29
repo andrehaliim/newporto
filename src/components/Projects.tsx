@@ -48,18 +48,30 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
           sizes="(min-width: 640px) 50vw, 100vw"
           className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
         />
-        {/* Fades the banner into the panel so the title can overlap it */}
-        <div className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-b from-transparent via-(--poster)/85 via-60% to-(--poster)" />
+      </div>
+
+      {/* Fades the banner into the panel so the title can overlap it. It sits outside
+          the banner's clipping box and runs a few px past its bottom edge: clipped
+          at the same edge, the banner bled through as a hairline mid-hover. */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 aspect-video">
+        <div className="absolute inset-x-0 -bottom-1 h-3/5 bg-linear-to-b from-transparent via-(--poster)/85 via-60% to-(--poster) to-95%" />
       </div>
 
       {/* div instead of h3/p: the global h3/p rules would override color and size */}
       <div className="relative -mt-8 flex sm:-mt-14 flex-1 flex-col px-5 pb-5">
-        <div className="font-mono text-[11px] uppercase tracking-wider text-white/75">{meta}</div>
-        <h3 className="mt-2 font-sans text-[20px] font-medium leading-[1.3] text-white! break-words">
-          {project.title}
-        </h3>
-        <div className="mt-2 font-sans text-[14px] leading-[1.55] text-white/70 break-words">
-          {project.description}
+        {/* Reserves room for the meta line, a 2-line title and a 3-line description,
+            so every card is the same height. The text sits at the bottom, next to
+            "View project"; spare room collects above it, over the banner fade. */}
+        <div className="flex min-h-[calc(16px+0.5rem+2*20px*1.3+0.5rem+3*14px*1.55)] flex-col justify-end">
+          <div className="truncate font-mono text-[11px] leading-4 uppercase tracking-wider text-white/75">
+            {meta}
+          </div>
+          <h3 className="mt-2 line-clamp-2 font-sans text-[20px] font-medium leading-[1.3] text-white! break-words">
+            {project.title}
+          </h3>
+          <div className="mt-2 line-clamp-3 font-sans text-[14px] leading-[1.55] text-white/70 break-words">
+            {project.description}
+          </div>
         </div>
 
         <div className="mt-auto flex items-center justify-between gap-4 pt-6">
