@@ -7,6 +7,7 @@ import SectionLabel from "./SectionLabel";
 import { GithubIcon, getStoreBrand } from "./icons/BrandIcons";
 import LiveDemoButton from "./LiveDemoButton";
 import ProjectTypeSwiper from "./ProjectTypeSwiper";
+import ProjectCardReveal from "./ProjectCardReveal";
 
 // Rotate through signature demo-grid card backgrounds for brand voltage
 const cardAccentStyles = [
@@ -112,7 +113,8 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
 
 export default function Projects() {
   return (
-    <section id="projects" className="mx-auto max-w-5xl px-6 py-24 border-t border-border">
+    // overflow-x-clip: right-column cards start 40px off to the side while revealing
+    <section id="projects" className="mx-auto max-w-5xl overflow-x-clip px-6 py-24 border-t border-border">
       <SectionLabel index="02" name="projects" />
       <h2 className="mt-4 font-sans text-[32px] font-normal leading-[1.2] text-text">
         Main Projects
@@ -122,7 +124,7 @@ export default function Projects() {
       </p>
 
       <ProjectTypeSwiper labels={projectGroups.map((group) => group.label)}>
-        {projectGroups.map((group) => (
+        {projectGroups.map((group, groupIndex) => (
           <div key={group.label} className="flex w-full shrink-0 snap-start flex-col gap-6 sm:w-auto">
             {/* Mobile shows the swiper tabs instead */}
             <h3
@@ -130,8 +132,14 @@ export default function Projects() {
             >
               {group.label}
             </h3>
-            {group.items.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+            {group.items.map((project, row) => (
+              <ProjectCardReveal
+                key={project.id}
+                side={groupIndex === 0 ? "left" : "right"}
+                delay={row * 0.15}
+              >
+                <ProjectCard project={project} />
+              </ProjectCardReveal>
             ))}
           </div>
         ))}
