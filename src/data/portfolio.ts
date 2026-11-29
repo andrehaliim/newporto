@@ -216,16 +216,23 @@ export const projects = [
       "By moving the auction process to mobile, AFC removes the need for physical presence, speeds up how quickly users can act on new listings, and improves accuracy in pricing and data through real-time synchronization, making car auctions accessible to buyers regardless of location."
     ],
     image: "/projects/afc/logo.png",
-    screenshots: "/projects/afc",
-    screenshotCount: 7,
+    // Store-style preview screenshots
+    screenshotStyle: "store",
+    screenshots: [
+      "/projects/afc/store/01_home.png",
+      "/projects/afc/store/02_auction_list.png",
+      "/projects/afc/store/03_car_detail.png",
+      "/projects/afc/store/04_send_offer.png",
+      "/projects/afc/store/05_offer_list.png",
+      "/projects/afc/store/06_upcoming_auction.png"
+    ],
     screenshotDescription: [
-      "User Login",
-      "Dashboard",
-      "Vehicle Search Filter",
-      "Vehicle List",
-      "Vehicle Detail",
-      "Recommend Vehicle",
-      "Bid Vehicle"
+      "Your auction desk, mobile",
+      "Search Japan's auctions",
+      "Check every car first",
+      "Send offers in minutes",
+      "Fresh stock every day",
+      "Plan the week's auctions"
     ],
     descriptionPoints: [
       "Real Time Auction Listings — continuously updated vehicle data synced directly from auction houses",

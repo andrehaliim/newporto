@@ -173,13 +173,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
   // Generate screenshot list
   const screenshots = (() => {
     if (!project.screenshots) return [project.image];
-    if (Array.isArray(project.screenshots)) return project.screenshots;
-    const basePath = project.screenshots.replace(/\/$/, "");
-    const count = (project as { screenshotCount?: number }).screenshotCount || 1;
-    return Array.from(
-      { length: count },
-      (_, i) => `${basePath}/${project.name}-${i + 1}.png`
-    );
+    return project.screenshots;
   })();
 
   const showImage = (idx: number) => {
