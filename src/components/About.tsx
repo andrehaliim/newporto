@@ -1,99 +1,126 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { ChevronDown } from "lucide-react";
 import SectionLabel from "./SectionLabel";
 import { profile, skills } from "@/data/portfolio";
 
 const CATEGORY_LABELS: Record<keyof typeof skills, string> = {
   languages: "languages",
-  frameworks: "frameworks",
-  databases: "storage",
+  mobile: "mobile",
+  webBackend: "web_backend",
+  storage: "storage",
+  testing: "testing_ci",
   tools: "tools",
-  practices: "practices",
   aiTools: "ai_tools",
 };
 
-const container: Variants = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.04,
-    },
-  },
-};
+// How many paragraphs show before "Read more"
+const VISIBLE_PARAGRAPHS = 2;
 
-const badgeVariant: Variants = {
-  hidden: { opacity: 0, y: 8, scale: 0.95 },
-  show: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.3, ease: "easeOut" },
-  },
-};
+// `!` is needed on <p>: the bare `p` rule in globals.css is unlayered, so it
+// outranks normal Tailwind utilities for size and line-height.
+const PARAGRAPH_CLASS = "text-[16px]! leading-[1.65]!";
 
 export default function About() {
+  const [expanded, setExpanded] = useState(false);
+
+  const paragraphs = Object.values(profile.description);
+  const intro = paragraphs.slice(0, VISIBLE_PARAGRAPHS);
+  const rest = paragraphs.slice(VISIBLE_PARAGRAPHS);
+
   return (
     <section id="about" className="mx-auto max-w-5xl px-6 py-24 border-t border-border">
-      <SectionLabel index="01" name="about" />
-      <h2 className="mt-4 font-sans text-[32px] font-normal leading-[1.2] text-text">
-        About Me
-      </h2>
-      <div className="mt-8 grid gap-12 md:grid-cols-5">
-        <div className="md:col-span-3 space-y-4">
-          {Object.values(profile.description).map((paragraph, index) => (
-            <motion.p
-              key={index}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.4, delay: index * 0.08 }}
-              className="text-[14px] leading-relaxed text-text-body text-justify"
-            >
-              {paragraph}
-            </motion.p>
-          ))}
+      <div className="grid gap-10 md:grid-cols-5 md:gap-12">
+        <div className="md:col-span-2">
+          <SectionLabel index="01" name="about" />
+          <h2 className="mt-4 font-sans text-[32px] font-normal leading-[1.2] text-text">
+            About Me
+          </h2>
+          <motion.blockquote
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.4 }}
+            className="mt-8 border-l-2 border-accent-pink pl-5 font-sans text-[20px] leading-[1.35] text-text md:text-[24px]"
+          >
+            {profile.aboutHighlight}
+          </motion.blockquote>
         </div>
 
-        <div className="md:col-span-2">
-          <p className="font-mono text-xs uppercase tracking-wider text-text-muted">
-            tech_stack.json
-          </p>
+        <div className="md:col-span-3">
+          <div className="space-y-4">
+            {intro.map((paragraph, index) => (
+              <motion.p
+                key={index}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.4, delay: index * 0.08 }}
+                className={PARAGRAPH_CLASS}
+              >
+                {paragraph}
+              </motion.p>
+            ))}
+          </div>
 
-          <motion.div
-            className="mt-4 space-y-5"
-            initial="hidden"
-            whileInView="show"
+          {/* Collapsed with grid rows rather than unmounted, so the text stays
+              in the page for search engines and the height can animate. */}
+          <div
+            id="about-more"
+            aria-hidden={!expanded}
+            className={`grid transition-all duration-500 ease-in-out ${
+              expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+            }`}
+          >
+            <div className="overflow-hidden">
+              <div className="space-y-4 pt-4">
+                {rest.map((paragraph, index) => (
+                  <p key={index} className={PARAGRAPH_CLASS}>
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setExpanded((open) => !open)}
+            aria-expanded={expanded}
+            aria-controls="about-more"
+            className="mt-4 inline-flex cursor-pointer items-center gap-1.5 font-sans text-[15px] font-medium text-accent-2 hover:underline"
+          >
+            {expanded ? "Show less" : "Read more"}
+            <ChevronDown
+              size={16}
+              className={`transition-transform duration-300 ${expanded ? "rotate-180" : ""}`}
+            />
+          </button>
+
+          <motion.dl
+            aria-label="Tech stack"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            variants={container}
+            transition={{ duration: 0.4 }}
+            className="mt-10"
           >
             {(Object.keys(skills) as (keyof typeof skills)[]).map((category) => (
-              <div key={category}>
-                <p className="font-mono text-[10px] uppercase tracking-widest text-text-muted/60">
-                  // {CATEGORY_LABELS[category]}
-                </p>
-                <motion.div
-                  className="mt-2 flex flex-wrap gap-2"
-                  variants={container}
-                >
-                  {skills[category].map((skill) => (
-                    <motion.span
-                      key={skill}
-                      variants={badgeVariant}
-                      whileHover={{
-                        y: -2,
-                        scale: 1.05,
-                        transition: { duration: 0.15 },
-                      }}
-                      className="rounded-[6px] border border-border bg-canvas px-3 py-1.5 font-mono text-xs font-medium text-text-body cursor-default transition-colors duration-200 hover:border-accent hover:text-accent hover:shadow-[0_0_0_1px] hover:shadow-accent/20"
-                    >
-                      {skill}
-                    </motion.span>
-                  ))}
-                </motion.div>
+              <div
+                key={category}
+                className="grid grid-cols-[6.5rem_1fr] gap-4 border-t border-border py-3"
+              >
+                <dt className="pt-0.5 font-mono text-xs text-text-muted">
+                  {CATEGORY_LABELS[category]}
+                </dt>
+                <dd className="font-sans text-[15px] leading-[1.5] text-text">
+                  {skills[category].join(", ")}
+                </dd>
               </div>
             ))}
-          </motion.div>
+          </motion.dl>
         </div>
       </div>
     </section>

@@ -21,18 +21,19 @@ export const profile = {
   },
   description: {
     paragraph1:
-      "I’m a Software Engineer with 5+ years of experience building production-ready mobile applications, specializing in Flutter and Dart. I enjoy turning ideas and business requirements into reliable products that are designed to work in the real world, not just in a demo.",
+      "I’m a Software Engineer with 5+ years of experience building Flutter apps, from first prototype to release. I like turning ideas and business requirements into reliable products that work in the real world, not just in a demo.",
     paragraph2:
-      "At Infonet Global Tech, I work as a Mobile Development Tech Lead and primary Flutter developer, taking ownership of projects from architecture and technical decisions through deployment. I’ve worked across different business domains, including gold trading, automotive auctions, and field inspection, where reliability, data integrity, and performance are essential to the business.",
+      "At Infonet Global Tech I’m the primary mobile developer on three client apps: an offline-first gold trading app used by 100+ field sales agents across Indonesia, a car auction app for a Philippines-based client, and a field inspection app sold to two enterprise clients. I build each one in Flutter and Dart from planning to production, and keep improving it after launch.",
     paragraph3:
-      "My engineering background started with native Android development using Kotlin before moving into Flutter. That experience gave me a strong understanding of mobile platforms and helps me work beyond the Flutter layer when native solutions are needed.",
+      "Outside client work I build my own products. Deenly and Laundryan are on Google Play, and StatefulBar, a Windows taskbar tool for Flutter developers written in C# and .NET, is on the Microsoft Store. They are where I try ideas like offline-first data, background work and home screen widgets without the constraints of a client project.",
     paragraph4:
-      "Beyond client projects, I build and maintain Deenly, an open-source Flutter application where I explore mobile architecture, offline-first data, background processing, home screen widgets, and other ideas without the constraints of a client project.",
+      "AI coding assistants are part of how I work every day, and they help me ship new apps and fixes faster. I also set up the GitLab CI/CD pipelines that build the Android releases for all three client apps.",
     paragraph5:
-      "I’m also expanding my skills beyond mobile development with Python and FastAPI, with the goal of becoming a more well-rounded engineer capable of building products across the stack.",
-    paragraph6:
-      "From idea to production, I build, lead, and ship.",
+      "I first learned Android through Kotlin, in my thesis and in Dicoding courses. Today I write native Kotlin when a Flutter app needs it, for things like home screen widgets. I’m also growing beyond mobile with Python and FastAPI, so I can build products across the stack.",
   },
+  // The large pull quote beside the About paragraphs
+  aboutHighlight:
+    "I turn ideas and business requirements into reliable products that work in the real world, not just in a demo.",
 };
 
 export const company = {
@@ -41,37 +42,51 @@ export const company = {
   email: "contact@andrehaliim.com",
 };
 
+// Grouped like the resume's Skills section, plus the web and tooling items
+// that only the website lists.
 export const skills = {
   languages: [
     "Dart",
+    "Kotlin",
+    "C#",
     "Python",
     "JavaScript",
   ],
-  frameworks: [
+  mobile: [
     "Flutter",
+    "Android",
+    "Provider",
+    "Riverpod",
+    "Dio",
+    "REST APIs",
+    "Firebase",
+    "Google Maps",
+    "WorkManager",
+    "Offline-first architecture",
+  ],
+  webBackend: [
     "FastAPI",
     "Next.js",
   ],
-  databases: [
+  storage: [
+    "PostgreSQL",
     "SQLite",
     "ObjectBox",
-    "PostgreSQL",
-    "Firebase",
+  ],
+  testing: [
+    "Unit testing",
+    "Flutter integration tests",
+    "GitLab CI/CD",
+    "GitHub Actions",
   ],
   tools: [
     "Git",
-    "GitLab",
     "Android Studio",
     "VS Code",
+    "Google Play Console",
     "Postman",
     "ADB",
     "Vercel",
-  ],
-  practices: [
-    "REST API Integration",
-    "CI/CD",
-    "Riverpod",
-    "Provider"
   ],
   aiTools: [
     "Claude Code",
@@ -703,11 +718,13 @@ export const experience = [
     id: "exp-1",
     role: "Software Engineer",
     company: "Infonet Global Tech",
-    period: "2021 — Now",
+    period: "June 2021 — Present",
+    // Kept word for word with the resume's Professional Experience bullets
     description: [
-      "Served as the primary developer (Flutter) across multiple client projects, independently owning end-to-end implementation — from architecture and technical decisions through to delivery — across production-ready Android and iOS applications.",
-      "Delivered mobile solutions across diverse business domains — including offline-first financial systems and real-time auction platforms — adapting architecture to each domain's unique data and connectivity requirements.",
-      "Translated business development needs into functional, client-ready prototypes — providing the technical foundation that enabled the sales team to secure enterprise partnerships."
+      "Served as the primary mobile developer for three client-facing applications, building each in Flutter and Dart from planning to production use and handling bug fixes after launch.",
+      "Integrated AI coding assistants into the daily development workflow, speeding up delivery of new apps and bug fixes.",
+      "Built client-ready prototypes for live sales demos, helping sell the field inspection app to two enterprise clients.",
+      "Set up GitLab CI/CD pipelines that build Android APKs for all three apps."
     ],
   },
 ];
