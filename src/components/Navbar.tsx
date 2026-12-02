@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
+import { BLOG_HREF } from "@/lib/blog-config";
 
 // Section links start with "/" so they also work from the blog pages.
 const navItems = [
@@ -10,7 +11,7 @@ const navItems = [
   { href: "/#about", label: "About" },
   { href: "/#projects", label: "Projects" },
   { href: "/#experience", label: "Experience" },
-  { href: "/blog", label: "Blog" },
+  { href: BLOG_HREF, label: "Blog" },
   { href: "/#contact", label: "Contact" },
 ];
 

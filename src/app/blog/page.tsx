@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PostCard from "@/components/blog/PostCard";
 import { getAllPosts } from "@/lib/blog";
+import { BLOG_INDEX_ENABLED } from "@/lib/blog-config";
 
 export const metadata: Metadata = {
   title: "Blog — Andre Haliim",
@@ -10,6 +12,9 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
+  // Temporary (307) so the page can come back without browsers caching this.
+  if (!BLOG_INDEX_ENABLED) redirect("/#blog");
+
   const posts = getAllPosts();
 
   return (

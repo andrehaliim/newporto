@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MarkdownContent from "@/components/blog/MarkdownContent";
 import { formatPostDate, getAllPosts, getPost } from "@/lib/blog";
+import { BLOG_HREF } from "@/lib/blog-config";
 
 // Only the posts that exist at build time; any other slug is a 404.
 export const dynamicParams = false;
@@ -51,7 +52,7 @@ export default async function BlogPostPage({
       <main className="flex-1">
         <article lang="id" className="mx-auto max-w-[680px] px-6 pt-12 pb-24 md:pt-16">
           <Link
-            href="/blog"
+            href={BLOG_HREF}
             className="inline-flex items-center gap-2 font-sans text-[14px] font-medium text-text-muted transition-colors hover:text-text"
           >
             <ArrowLeft size={16} />
