@@ -741,12 +741,32 @@ export const experience = [
     role: "Software Engineer",
     company: "Infonet Global Tech",
     period: "June 2021 — Present",
-    // Kept word for word with the resume's Professional Experience bullets
+    // Kept word for word with the resume's Professional Experience bullets.
+    // **...** marks a phrase rendered bold by the Experience component.
     description: [
-      "Served as the primary mobile developer for three client-facing applications, building each in Flutter and Dart from planning to production use and handling bug fixes after launch.",
-      "Integrated AI coding assistants into the daily development workflow, speeding up delivery of new apps and bug fixes.",
-      "Built client-ready prototypes for live sales demos, helping sell the field inspection app to two enterprise clients.",
-      "Set up GitLab CI/CD pipelines that build Android APKs for all three apps."
+      "Served as the **primary mobile developer** for **three client-facing applications**, building each in Flutter and Dart from planning to production use and handling bug fixes after launch.",
+      "Integrated **AI coding assistants** into the daily development workflow, **speeding up delivery** of new apps and bug fixes.",
+      "Built client-ready prototypes for live sales demos, helping **sell the field inspection app to two enterprise clients**.",
+      "Set up **GitLab CI/CD pipelines** that build Android APKs for **all three apps**."
     ],
+  },
+];
+
+// Pre-career roles shown as a compact "Earlier" note under the timeline.
+// Not counted toward the "5+ years" figure.
+export const earlierExperience = [
+  {
+    id: "early-1",
+    role: "Intern",
+    detail: "Planning, Engineering and Deployment Unit",
+    company: "Telkom Indonesia",
+    year: "2019",
+  },
+  {
+    id: "early-2",
+    role: "Laboratory Assistant",
+    detail: "Digital System & Electronics",
+    company: "Padjadjaran University",
+    year: "2018",
   },
 ];
