@@ -1,9 +1,20 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { AUTHOR, SITE_NAME, SITE_URL } from "@/lib/site";
 
+// No canonical here: it would be inherited by the client-rendered project
+// pages, which cannot override metadata, and point them all at the home page.
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Andre Haliim — Software Engineer",
   description: "Andre Haliim's Software Engineer Portfolio.",
+  authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
+  openGraph: {
+    siteName: SITE_NAME,
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 // Runs while the HTML is parsed, so the saved (or system) theme is on <html>

@@ -5,8 +5,9 @@ import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MarkdownContent from "@/components/blog/MarkdownContent";
-import { formatPostDate, getAllPosts, getPost } from "@/lib/blog";
+import { formatPostDate, getAllPosts, getImageSizes, getPost } from "@/lib/blog";
 import { BLOG_HREF } from "@/lib/blog-config";
+import { AUTHOR, SITE_NAME, absoluteUrl } from "@/lib/site";
 
 // Only the posts that exist at build time; any other slug is a 404.
 export const dynamicParams = false;
@@ -24,14 +25,21 @@ export async function generateMetadata({
   const post = getPost(slug);
   if (!post) return {};
 
+  const url = `/blog/${post.slug}`;
   return {
-    title: `${post.title} — Andre Haliim`,
-    description: post.description,
+    title: `${post.seoTitle} — ${AUTHOR.name}`,
+    description: post.seoDescription,
+    alternates: { canonical: url },
     openGraph: {
       type: "article",
-      title: post.title,
-      description: post.description,
+      url,
+      siteName: SITE_NAME,
+      locale: "id_ID",
+      title: post.seoTitle,
+      description: post.seoDescription,
       publishedTime: post.date,
+      modifiedTime: post.updated,
+      authors: [AUTHOR.url],
       tags: post.tags,
     },
   };
@@ -46,10 +54,44 @@ export default async function BlogPostPage({
   const post = getPost(slug);
   if (!post) notFound();
 
+  const imageSizes = await getImageSizes(post.content);
+  const url = absoluteUrl(`/blog/${post.slug}`);
+
+  // Tells search engines and AI assistants who wrote the post, when, and in
+  // which language. "<" is escaped so post text can never close the script tag.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.updated,
+    inLanguage: "id-ID",
+    keywords: post.tags.join(", "),
+    url,
+    mainEntityOfPage: url,
+    image: `${url}/opengraph-image`,
+    author: {
+      "@type": "Person",
+      name: AUTHOR.name,
+      url: AUTHOR.url,
+      sameAs: AUTHOR.sameAs,
+    },
+    publisher: {
+      "@type": "Person",
+      name: AUTHOR.name,
+      url: AUTHOR.url,
+    },
+  };
+
   return (
     <>
       <Navbar />
       <main className="flex-1">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
         <article lang="id" className="mx-auto max-w-[680px] px-6 pt-12 pb-24 md:pt-16">
           <Link
             href={BLOG_HREF}
@@ -64,6 +106,8 @@ export default async function BlogPostPage({
               {post.title}
             </h1>
             <p lang="en" className="mt-4 font-mono text-[13px] text-text-muted">
+              <span>{AUTHOR.name}</span>
+              <span aria-hidden="true"> · </span>
               <time dateTime={post.date}>{formatPostDate(post.date)}</time>
             </p>
             <p className="mt-4 text-[17px] leading-[1.6] text-text-muted">{post.description}</p>
@@ -83,7 +127,7 @@ export default async function BlogPostPage({
 
           {/* break-words keeps long URLs from widening the page on phones */}
           <div className="mt-4 break-words">
-            <MarkdownContent content={post.content} />
+            <MarkdownContent content={post.content} imageSizes={imageSizes} />
           </div>
         </article>
       </main>

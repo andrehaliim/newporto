@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import sharp from "sharp";
 
 // Posts are Markdown files in content/blog/<slug>.md, with their images in
 // public/blog/<slug>/. They are read at build time only.
@@ -13,7 +14,13 @@ export type PostMeta = {
   description: string;
   /** YYYY-MM-DD */
   date: string;
+  /** YYYY-MM-DD, last meaningful edit; same as date when never edited */
+  updated: string;
   tags: string[];
+  /** Shorter title for search results and the browser tab; falls back to title */
+  seoTitle: string;
+  /** ~155-character summary for search results; falls back to description */
+  seoDescription: string;
 };
 
 export type Post = PostMeta & { content: string };
@@ -28,6 +35,18 @@ function requireString(data: Record<string, unknown>, field: string, file: strin
   return value.trim();
 }
 
+function optionalString(data: Record<string, unknown>, field: string, file: string): string | undefined {
+  if (data[field] === undefined) return undefined;
+  return requireString(data, field, file);
+}
+
+function requireDate(value: string, field: string, file: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    throw new Error(`Blog post ${file}: ${field} "${value}" must be YYYY-MM-DD`);
+  }
+  return value;
+}
+
 // Matches the exact letter case of every path segment. Windows ignores case,
 // but the Linux host does not, so "Post.png" vs "post.png" would 404 there.
 function existsWithExactCase(relativePath: string): boolean {
@@ -38,10 +57,14 @@ function existsWithExactCase(relativePath: string): boolean {
   });
 }
 
+// ![alt](/blog/...) with an optional "title"
+function imageSources(content: string): string[] {
+  const matches = content.matchAll(/!\[[^\]]*\]\((\/blog\/[^)\s]+)(?:\s+"[^"]*")?\)/g);
+  return [...matches].map(([, src]) => src);
+}
+
 function checkImages(content: string, file: string) {
-  // ![alt](/blog/...) with an optional "title"
-  const imagePaths = content.matchAll(/!\[[^\]]*\]\((\/blog\/[^)\s]+)(?:\s+"[^"]*")?\)/g);
-  for (const [, src] of imagePaths) {
+  for (const src of imageSources(content)) {
     let decoded: string;
     try {
       decoded = decodeURI(src);
@@ -63,21 +86,26 @@ function readPost(file: string): Post {
     throw new Error(`Blog post ${file}: slug "${slug}" must match filename`);
   }
 
-  const date = requireString(data, "date", file);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-    throw new Error(`Blog post ${file}: date "${date}" must be YYYY-MM-DD`);
-  }
+  const date = requireDate(requireString(data, "date", file), "date", file);
+  const updatedRaw = optionalString(data, "updated", file);
+  const updated = updatedRaw ? requireDate(updatedRaw, "updated", file) : date;
 
   checkImages(content, file);
 
   const tags = Array.isArray(data.tags) ? data.tags.map(String) : [];
 
+  const title = requireString(data, "title", file);
+  const description = requireString(data, "description", file);
+
   return {
     slug,
-    title: requireString(data, "title", file),
-    description: requireString(data, "description", file),
+    title,
+    description,
     date,
+    updated,
     tags,
+    seoTitle: optionalString(data, "seoTitle", file) ?? title,
+    seoDescription: optionalString(data, "seoDescription", file) ?? description,
     content,
   };
 }
@@ -98,6 +126,22 @@ export function getAllPosts(): PostMeta[] {
 
 export function getPost(slug: string): Post | undefined {
   return readAllPosts().find((post) => post.slug === slug);
+}
+
+export type ImageSize = { width: number; height: number };
+
+/**
+ * Pixel size of every local image in a post, keyed by its Markdown src, so the
+ * <img> tags can reserve their space and the page does not jump while they load.
+ */
+export async function getImageSizes(content: string): Promise<Record<string, ImageSize>> {
+  const entries = await Promise.all(
+    imageSources(content).map(async (src) => {
+      const { width, height } = await sharp(path.join(PUBLIC_DIR, decodeURI(src))).metadata();
+      return width && height ? ([src, { width, height }] as const) : undefined;
+    }),
+  );
+  return Object.fromEntries(entries.filter((entry) => entry !== undefined));
 }
 
 /** "2026-12-01" → "Dec 1, 2026". UTC so the day never shifts with the timezone. */

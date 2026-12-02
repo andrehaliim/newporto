@@ -3,12 +3,14 @@ title: "Bikin PT Perorangan Biar Nggak Perlu Nyari 12 Tester: Ganti Akun Play Co
 description: "Pengalamanku bikin PT Perorangan, dapet nomor D-U-N-S, NIB, sampai akun Play Console berubah jadi organisasi dan app langsung bisa rilis ke production. Lengkap dengan isian form, biaya, dan jebakannya."
 date: "2026-12-01"
 slug: "pt-perorangan-akun-organisasi-play-console"
+seoTitle: "Ganti Akun Play Console Personal ke Organisasi via PT Perorangan"
+seoDescription: "Pengalamanku bikin PT Perorangan, dapat D-U-N-S dan NIB, lalu ganti akun Play Console ke organisasi tanpa 12 tester. Lengkap dengan biaya dan jebakannya."
 tags: ["Google Play", "Play Console", "PT Perorangan", "D-U-N-S", "Indie Dev"]
 ---
 
 Pengen rilis app di Play Store tapi mentok syarat 12 tester? Akunnya udah terlanjur personal pula?
 
-Aku ngalamin persis itu. Dua app-ku, **Deenly** dan **Laundryan**, udah siap rilis, tapi Play Console minta closed testing dulu: minimal 12 tester, 14 hari berturut-turut. Jujur, aku males nyari tester. Jadi aku ambil jalan lain: bikin PT Perorangan, terus ganti akun Play Console-ku dari personal jadi organisasi.
+Aku ngalamin persis itu. Dua app-ku, **[Deenly](/projects/deenly)** dan **[Laundryan](/projects/laundryan)**, udah siap rilis, tapi Play Console minta closed testing dulu: minimal 12 tester, 14 hari berturut-turut. Jujur, aku males nyari tester. Jadi aku ambil jalan lain: bikin PT Perorangan, terus ganti akun Play Console-ku dari personal jadi organisasi.
 
 Hasilnya? Dari sertifikat PT terbit sampai akun resmi jadi organisasi cuma **6 hari**, dan dua app-ku langsung bisa rilis ke production tanpa satu tester pun.
 
@@ -262,22 +264,28 @@ Punya PT berarti ada kewajiban rutin, walaupun usahanya masih kecil:
 
 ## FAQ
 
-**Nomor D-U-N-S ada masa aktifnya? Harus renewal tiap tahun?**
+### Nomor D-U-N-S ada masa aktifnya? Harus renewal tiap tahun?
+
 Nggak. Nomornya permanen dan gratis. Yang diperpanjang tiap tahun itu produk berbayar D&B atau keanggotaan Apple Developer Program, bukan nomor D-U-N-S-nya.
 
-**App di akun personal hilang nggak setelah ganti ke organisasi?**
+### App di akun personal hilang nggak setelah ganti ke organisasi?
+
 Nggak. Package name, track testing, dan riwayat rilis tetap ada.
 
-**Harus bayar $25 lagi?**
+### Harus bayar $25 lagi?
+
 Nggak. Ganti tipe akun gratis.
 
-**Perlu notaris buat PT Perorangan?**
+### Perlu notaris buat PT Perorangan?
+
 Nggak. Cukup pernyataan pendirian online di AHU.
 
-**Perlu rekening bank atas nama PT?**
+### Perlu rekening bank atas nama PT?
+
 Aku belum bikin karena app-ku masih gratis, tanpa iklan dan in-app purchase. Rekening PT baru perlu kalau mau monetisasi.
 
-**Boleh pakai alamat rumah?**
+### Boleh pakai alamat rumah?
+
 Boleh. Kalau rumahnya bukan atas namamu, siapin surat izin dari pemilik atau ahli waris. Inget, alamat ini bakal tampil publik di Google Play.
 
 ## Penutup

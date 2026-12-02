@@ -1,9 +1,10 @@
 import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
+import type { ImageSize } from "@/lib/blog";
 
 // Every post goes through this one map, so all posts share the same look.
 // Posts never carry their own styling.
-const components: Components = {
+const baseComponents: Components = {
   h2: ({ node: _node, ...props }) => (
     <h2
       className="mt-14 mb-4 scroll-mt-24 font-sans text-[24px] font-normal leading-[1.35] tracking-[0.12px] text-text"
@@ -51,24 +52,6 @@ const components: Components = {
     />
   ),
   hr: () => <hr className="my-12 border-border" />,
-  img: ({ node: _node, src, alt = "" }) => (
-    <figure className="my-8">
-      {/* Markdown images carry no width/height, which next/image needs. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={typeof src === "string" ? src : undefined}
-        alt={alt}
-        loading="lazy"
-        decoding="async"
-        className="h-auto w-full rounded-[10px] border border-border bg-surface-soft"
-      />
-      {alt && (
-        <figcaption className="mt-2 text-center font-sans text-[13px] leading-[1.4] text-text-muted">
-          {alt}
-        </figcaption>
-      )}
-    </figure>
-  ),
   table: ({ node: _node, ...props }) => (
     <div className="my-6 overflow-x-auto rounded-[10px] border border-border">
       <table className="w-full border-collapse text-left text-[15px] leading-[1.5]" {...props} />
@@ -96,7 +79,43 @@ const components: Components = {
   ),
 };
 
-export default function MarkdownContent({ content }: { content: string }) {
+// width/height only reserve the space (the aspect ratio); the classes still
+// scale the image to the column width.
+function imageComponent(imageSizes: Record<string, ImageSize>): Components["img"] {
+  return function MarkdownImage({ node: _node, src, alt = "" }) {
+    const source = typeof src === "string" ? src : undefined;
+    const size = source ? imageSizes[source] : undefined;
+    return (
+      <figure className="my-8">
+        {/* Markdown images go through sharp at build time instead of next/image. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={source}
+          alt={alt}
+          width={size?.width}
+          height={size?.height}
+          loading="lazy"
+          decoding="async"
+          className="h-auto w-full rounded-[10px] border border-border bg-surface-soft"
+        />
+        {alt && (
+          <figcaption className="mt-2 text-center font-sans text-[13px] leading-[1.4] text-text-muted">
+            {alt}
+          </figcaption>
+        )}
+      </figure>
+    );
+  };
+}
+
+export default function MarkdownContent({
+  content,
+  imageSizes = {},
+}: {
+  content: string;
+  imageSizes?: Record<string, ImageSize>;
+}) {
+  const components: Components = { ...baseComponents, img: imageComponent(imageSizes) };
   return (
     <Markdown remarkPlugins={[remarkGfm]} components={components}>
       {content}
