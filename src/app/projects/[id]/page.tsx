@@ -3,7 +3,7 @@
 import { use, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, MotionConfig, motion, type Variants } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion, useInView, type Variants } from "framer-motion";
 import {
   ArrowLeft,
   BellRing,
@@ -68,6 +68,7 @@ import { projects } from "@/data/portfolio";
 import { GithubIcon, getStoreBrand } from "@/components/icons/BrandIcons";
 import LiveDemoButton from "@/components/LiveDemoButton";
 import ThemeToggle from "@/components/ThemeToggle";
+import RevealHeading from "@/components/RevealHeading";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -81,6 +82,38 @@ const slideVariants: Variants = {
 };
 
 const SWIPE_THRESHOLD = 60;
+
+const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+// Reveals below the hero fire once they are this far inside the viewport
+const REVEAL_MARGIN = "0px 0px -60px 0px";
+
+// Parent that plays its children one after another
+const stagger = (gap: number, delay = 0): Variants => ({
+  hidden: {},
+  show: { transition: { staggerChildren: gap, delayChildren: delay } },
+});
+
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE_OUT } },
+};
+
+// Title word rising out of its overflow-hidden mask
+const wordRise: Variants = {
+  hidden: { y: "110%" },
+  show: { y: "0%", transition: { duration: 0.7, ease: EASE_OUT } },
+};
+
+const slideFromLeft: Variants = {
+  hidden: { opacity: 0, x: -14 },
+  show: { opacity: 1, x: 0, transition: { duration: 0.45, ease: EASE_OUT } },
+};
+
+const chipIn: Variants = {
+  hidden: { opacity: 0, y: 6 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.3 } },
+};
 
 const OVERVIEW_PARAGRAPH_CLASS = "font-sans text-[16px] leading-[1.6] text-text break-words";
 
@@ -158,6 +191,15 @@ export default function ProjectDetailPage({ params }: PageProps) {
   const [openFeature, setOpenFeature] = useState<number | null>(null);
   const [overviewExpanded, setOverviewExpanded] = useState(false);
   const stripRef = useRef<HTMLDivElement>(null);
+  // Section reveals wait for the hero intro, so the page builds top to bottom
+  const [heroDone, setHeroDone] = useState(false);
+  const overviewRef = useRef<HTMLDivElement>(null);
+  const featuresRef = useRef<HTMLUListElement>(null);
+  const componentsRef = useRef<HTMLDivElement>(null);
+  const overviewInView = useInView(overviewRef, { once: true, margin: REVEAL_MARGIN });
+  const featuresInView = useInView(featuresRef, { once: true, margin: REVEAL_MARGIN });
+  const componentsInView = useInView(componentsRef, { once: true, margin: REVEAL_MARGIN });
+  const revealWhen = (inView: boolean) => (heroDone && inView ? "show" : "hidden");
 
   if (!project) {
     return (
@@ -217,78 +259,112 @@ export default function ProjectDetailPage({ params }: PageProps) {
         </div>
       </header>
 
+      <MotionConfig reducedMotion="user">
       <main className="bg-canvas">
-        {/* Project Hero — white canvas header */}
+        {/* Project Hero — white canvas header. Its parts rise in one after another,
+            and the section reveals below wait until it has finished. */}
         <div className="border-b border-border">
-          <div className="mx-auto max-w-5xl px-6 py-12 w-full">
-            <div className="flex flex-wrap items-center gap-2 font-mono text-[12px] text-text-muted">
+          <motion.div
+            variants={stagger(0.12, 0.05)}
+            initial="hidden"
+            animate="show"
+            onAnimationComplete={() => setHeroDone(true)}
+            className="mx-auto max-w-5xl px-6 py-12 w-full"
+          >
+            <motion.div
+              variants={fadeUp}
+              className="flex flex-wrap items-center gap-2 font-mono text-[12px] text-text-muted"
+            >
               <span>PROJECT // {project.id.toUpperCase()}</span>
               {project.isPersonal && (
                 <span className="rounded-sm border border-sig-coral/30 bg-sig-coral/10 px-1.5 py-0.5 text-[10px] text-sig-coral font-semibold uppercase tracking-wider">
                   Personal
                 </span>
               )}
-            </div>
-            <h1 className="mt-3 font-sans text-[40px] font-normal leading-[1.2] text-text break-words">
-              {project.title}
-            </h1>
-            <p className="mt-4 text-[18px] font-normal leading-[1.4] text-text-muted max-w-3xl break-words">
+            </motion.div>
+            <motion.h1
+              variants={stagger(0.06)}
+              className="mt-3 font-sans text-[40px] font-normal leading-[1.2] text-text break-words"
+            >
+              {/* Each word rises out of its own mask; the padding keeps descenders from being clipped */}
+              {project.title.split(" ").map((word, idx) => (
+                <span key={idx}>
+                  {idx > 0 && " "}
+                  <span className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
+                    <motion.span variants={wordRise} className="inline-block">
+                      {word}
+                    </motion.span>
+                  </span>
+                </span>
+              ))}
+            </motion.h1>
+            <motion.p
+              variants={fadeUp}
+              className="mt-4 text-[18px] font-normal leading-[1.4] text-text-muted max-w-3xl break-words"
+            >
               {project.description}
-            </p>
+            </motion.p>
 
             {/* Primary actions */}
             {(project.demoUrl || project.storeUrl || project.repoUrl) && (
-              <div className="mt-8 flex flex-wrap gap-4">
+              <motion.div variants={stagger(0.08)} className="mt-8 flex flex-wrap gap-4">
                 {project.demoUrl && (
-                  <LiveDemoButton
-                    demoUrl={project.demoUrl}
-                    className="inline-flex items-center justify-center gap-2 rounded-[12px] bg-accent px-6 py-3.5 font-sans text-[16px] font-medium text-on-accent transition hover:bg-accent/90"
-                  />
+                  <motion.div variants={fadeUp} className="flex">
+                    <LiveDemoButton
+                      demoUrl={project.demoUrl}
+                      className="inline-flex items-center justify-center gap-2 rounded-[12px] bg-accent px-6 py-3.5 font-sans text-[16px] font-medium text-on-accent transition hover:bg-accent/90"
+                    />
+                  </motion.div>
                 )}
                 {project.storeUrl && store && (
                   // The store listing is the primary download, so it takes the accent style
-                  <a
+                  <motion.a
+                    variants={fadeUp}
                     href={project.storeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 rounded-[12px] bg-accent px-6 py-3.5 font-sans text-[16px] font-medium text-on-accent transition hover:bg-accent/90"
                   >
                     <store.Icon size={16} /> {store.name}
-                  </a>
+                  </motion.a>
                 )}
                 {project.repoUrl && (
-                  <a
+                  <motion.a
+                    variants={fadeUp}
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 rounded-[12px] border border-border bg-canvas px-6 py-3.5 font-sans text-[16px] font-medium text-text transition hover:bg-surface-soft"
                   >
                     <GithubIcon size={16} /> Repository
-                  </a>
+                  </motion.a>
                 )}
-              </div>
+              </motion.div>
             )}
 
-            {project.privacyUrl &&
-              (project.privacyUrl.startsWith("http") ? (
-                // External policy (e.g. PRIVACY.md in the app's GitHub repo) opens in a new tab
-                <a
-                  href={project.privacyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-1.5 font-sans text-[14px] text-accent-2 hover:underline"
-                >
-                  <ShieldCheck size={16} /> Privacy Policy
-                </a>
-              ) : (
-                <Link
-                  href={project.privacyUrl}
-                  className="mt-6 inline-flex items-center gap-1.5 font-sans text-[14px] text-accent-2 hover:underline"
-                >
-                  <ShieldCheck size={16} /> Privacy Policy
-                </Link>
-              ))}
-          </div>
+            {project.privacyUrl && (
+              <motion.div variants={fadeUp} className="mt-6">
+                {project.privacyUrl.startsWith("http") ? (
+                  // External policy (e.g. PRIVACY.md in the app's GitHub repo) opens in a new tab
+                  <a
+                    href={project.privacyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-sans text-[14px] text-accent-2 hover:underline"
+                  >
+                    <ShieldCheck size={16} /> Privacy Policy
+                  </a>
+                ) : (
+                  <Link
+                    href={project.privacyUrl}
+                    className="inline-flex items-center gap-1.5 font-sans text-[14px] text-accent-2 hover:underline"
+                  >
+                    <ShieldCheck size={16} /> Privacy Policy
+                  </Link>
+                )}
+              </motion.div>
+            )}
+          </motion.div>
         </div>
 
         {/* Content grid */}
@@ -296,18 +372,17 @@ export default function ProjectDetailPage({ params }: PageProps) {
           <div className="grid gap-10 lg:grid-cols-12">
             {/* Left — Screenshot gallery (shown second on mobile) */}
             <div className="order-2 lg:order-1 lg:col-span-7 space-y-6 min-w-0">
-              <h3 className="font-mono text-xs uppercase tracking-wider text-text-muted">
-                App Screenshots
-              </h3>
+              <RevealHeading ready={heroDone}>App Screenshots</RevealHeading>
 
-              <MotionConfig reducedMotion="user">
-                {isStoreStyle ? (
+              {isStoreStyle ? (
                 <>
-                  {/* Store listing strip — screenshots already carry caption & device mockup */}
+                  {/* Store listing strip — screenshots already carry caption & device mockup.
+                      overflow-y-hidden: screenshots still waiting off to the right sit 24px low,
+                      and without it the strip would scroll vertically and swallow page scrolling. */}
                   <div className="relative">
                     <div
                       ref={stripRef}
-                      className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none]"
+                      className="flex snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden pb-2 [scrollbar-width:none]"
                     >
                       {screenshots.map((src, idx) => (
                         <motion.button
@@ -631,18 +706,22 @@ export default function ProjectDetailPage({ params }: PageProps) {
                 )}
                 </>
                 )}
-              </MotionConfig>
 
               {/* Components / packages */}
               {project.componentsUsed && project.componentsUsed.length > 0 && (
                 <div className="space-y-4">
-                  <h3 className="font-mono text-xs uppercase tracking-wider text-text-muted">
-                    Components &amp; Packages
-                  </h3>
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <RevealHeading ready={heroDone}>Components &amp; Packages</RevealHeading>
+                  <motion.div
+                    ref={componentsRef}
+                    variants={stagger(0.04)}
+                    initial="hidden"
+                    animate={revealWhen(componentsInView)}
+                    className="grid grid-cols-1 gap-2 sm:grid-cols-2"
+                  >
                     {project.componentsUsed.map((comp, idx) => (
-                      <div
+                      <motion.div
                         key={idx}
+                        variants={fadeUp}
                         className="flex items-center justify-between gap-2.5 rounded-[10px] border border-border bg-canvas p-3 hover:bg-surface-soft transition-colors min-w-0"
                       >
                         <div className="flex items-center gap-2 min-w-0">
@@ -667,29 +746,30 @@ export default function ProjectDetailPage({ params }: PageProps) {
                         >
                           Docs <LinkIcon size={10} />
                         </a>
-                      </div>
+                      </motion.div>
                     ))}
-                  </div>
+                  </motion.div>
                 </div>
               )}
             </div>
 
             {/* Right — Details */}
             <div className="order-1 lg:order-2 lg:col-span-5 space-y-8 min-w-0">
-              {/* Tech stack */}
+              {/* Tech stack — sits right under the hero, so it plays as soon as the hero is done */}
               <div className="space-y-3">
-                <h3 className="font-mono text-xs uppercase tracking-wider text-text-muted">
-                  Tech Stack
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {project.tech.map((t, i) => {
+                <RevealHeading ready={heroDone}>Tech Stack</RevealHeading>
+                <motion.div
+                  variants={stagger(0.05, 0.1)}
+                  initial="hidden"
+                  animate={heroDone ? "show" : "hidden"}
+                  className="flex flex-wrap gap-2"
+                >
+                  {project.tech.map((t) => {
                     const TechIcon = techIcon(t);
                     return (
                       <motion.span
                         key={t}
-                        initial={{ opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.3, delay: i * 0.05 }}
+                        variants={chipIn}
                         className="inline-flex items-center gap-2 rounded-[10px] border border-border bg-canvas py-1.5 pl-1.5 pr-3"
                       >
                         <span className="flex h-6 w-6 items-center justify-center rounded-[6px] bg-[color-mix(in_srgb,var(--tone)_14%,var(--canvas))] text-[color-mix(in_srgb,var(--tone)_var(--tone-ink),white)]">
@@ -699,16 +779,19 @@ export default function ProjectDetailPage({ params }: PageProps) {
                       </motion.span>
                     );
                   })}
-                </div>
+                </motion.div>
               </div>
 
               {/* Overview */}
               <div className="space-y-3">
-                <h3 className="font-mono text-xs uppercase tracking-wider text-text-muted">
-                  Overview
-                </h3>
+                <RevealHeading ready={heroDone}>Overview</RevealHeading>
                 {/* div instead of p: the global p rule would override size and line-height */}
-                <div>
+                <motion.div
+                  ref={overviewRef}
+                  variants={fadeUp}
+                  initial="hidden"
+                  animate={revealWhen(overviewInView)}
+                >
                   <div className={OVERVIEW_PARAGRAPH_CLASS}>{overviewIntro}</div>
 
                   {overviewRest.length > 0 && (
@@ -748,16 +831,20 @@ export default function ProjectDetailPage({ params }: PageProps) {
                       </button>
                     </>
                   )}
-                </div>
+                </motion.div>
               </div>
 
               {/* Key features */}
               {project.descriptionPoints && project.descriptionPoints.length > 0 && (
                 <div className="space-y-3">
-                  <h3 className="font-mono text-xs uppercase tracking-wider text-text-muted">
-                    Key Features
-                  </h3>
-                  <ul className="divide-y divide-border overflow-hidden rounded-[10px] border border-border bg-canvas">
+                  <RevealHeading ready={heroDone}>Key Features</RevealHeading>
+                  <motion.ul
+                    ref={featuresRef}
+                    variants={stagger(0.07)}
+                    initial="hidden"
+                    animate={revealWhen(featuresInView)}
+                    className="divide-y divide-border overflow-hidden rounded-[10px] border border-border bg-canvas"
+                  >
                     {project.descriptionPoints.map((point, index) => {
                       // "Title — detail" → short title row, detail revealed on tap
                       const match = point.match(/^(.+?)\s+[—–-]\s+(.+)$/);
@@ -766,7 +853,7 @@ export default function ProjectDetailPage({ params }: PageProps) {
                       const isOpen = openFeature === index;
                       const FeatureIcon = featureIcon(title);
                       return (
-                        <li key={index}>
+                        <motion.li key={index} variants={slideFromLeft}>
                           <button
                             type="button"
                             onClick={() => setOpenFeature(isOpen ? null : index)}
@@ -805,16 +892,17 @@ export default function ProjectDetailPage({ params }: PageProps) {
                               </motion.div>
                             )}
                           </AnimatePresence>
-                        </li>
+                        </motion.li>
                       );
                     })}
-                  </ul>
+                  </motion.ul>
                 </div>
               )}
             </div>
           </div>
         </div>
       </main>
+      </MotionConfig>
     </div>
   );
 }
