@@ -189,27 +189,31 @@ body {
   }
 }
 
-/* Typography styles matching DESIGN.md */
-h1 {
-  font-family: var(--font-sans);
-  color: var(--text);
-  font-weight: 400;
-}
+/* Typography defaults matching DESIGN.md. They sit in the base layer so a
+   Tailwind utility on the element (text-[13px], text-text-muted, ...) wins;
+   unlayered rules would beat every utility. */
+@layer base {
+  h1 {
+    font-family: var(--font-sans);
+    color: var(--text);
+    font-weight: 400;
+  }
 
-h2 {
-  font-family: var(--font-sans);
-  color: var(--text);
-  font-weight: 400;
-}
+  h2 {
+    font-family: var(--font-sans);
+    color: var(--text);
+    font-weight: 400;
+  }
 
-h3 {
-  font-family: var(--font-sans);
-  color: var(--text);
-  font-weight: 500;
-}
+  h3 {
+    font-family: var(--font-sans);
+    color: var(--text);
+    font-weight: 500;
+  }
 
-p {
-  color: var(--text-body);
-  font-size: 14px;
-  line-height: 1.25;
+  p {
+    color: var(--text-body);
+    font-size: 14px;
+    line-height: 1.25;
+  }
 }

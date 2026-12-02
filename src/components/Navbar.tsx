@@ -4,12 +4,14 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
+// Section links start with "/" so they also work from the blog pages.
 const navItems = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
-  { id: "contact", label: "Contact" },
+  { href: "/#home", label: "Home" },
+  { href: "/#about", label: "About" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/blog", label: "Blog" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export default function Navbar() {
@@ -21,7 +23,7 @@ export default function Navbar() {
         <div className="flex h-full items-center justify-between">
           {/* Logo / Brand */}
           <a
-            href="#home"
+            href="/#home"
             className="flex items-center gap-1.5 font-sans text-base font-semibold tracking-tight text-text hover:opacity-80"
           >
             <span>Andre Haliim</span>
@@ -33,8 +35,8 @@ export default function Navbar() {
             <nav className="hidden md:flex items-center gap-6">
               {navItems.map((item) => (
                 <a
-                  key={item.id}
-                  href={`#${item.id}`}
+                  key={item.href}
+                  href={item.href}
                   className="relative py-1 font-sans text-[14px] font-medium text-text-muted hover:text-text transition-colors after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-bottom-right after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:origin-bottom-left hover:after:scale-x-100"
                 >
                   {item.label}
@@ -64,8 +66,8 @@ export default function Navbar() {
         <nav className="flex flex-col px-6 py-3 gap-1">
           {navItems.map((item) => (
             <a
-              key={item.id}
-              href={`#${item.id}`}
+              key={item.href}
+              href={item.href}
               onClick={() => setOpen(false)}
               className="rounded-lg px-3 py-2 font-sans text-[14px] font-medium text-text-muted hover:bg-surface-soft hover:text-text transition-colors"
             >

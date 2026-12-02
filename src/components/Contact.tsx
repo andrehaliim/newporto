@@ -45,7 +45,7 @@ export default function Contact() {
       {/* Signature dark CTA band */}
       <div className="bg-surface-dark text-white px-6 py-24">
         <div className="mx-auto max-w-5xl">
-          <SectionLabel index="04" name="contact" light={true} />
+          <SectionLabel index="05" name="contact" light={true} />
 
           <div className="mt-8 rounded-[12px] border border-white/10 bg-white/5 p-8 sm:p-12">
             <h2 className="font-sans text-[32px] font-normal leading-[1.2]" style={{ color: '#ffffff' }}>
