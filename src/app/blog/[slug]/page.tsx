@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MarkdownContent from "@/components/blog/MarkdownContent";
-import { formatPostDate, getAllPosts, getImageSizes, getPost } from "@/lib/blog";
+import { formatPostDate, getAllPosts, getImageSizes, getPost, toIsoDateTime } from "@/lib/blog";
 import { BLOG_HREF } from "@/lib/blog-config";
 import { AUTHOR, SITE_NAME, absoluteUrl } from "@/lib/site";
 
@@ -37,8 +37,8 @@ export async function generateMetadata({
       locale: "id_ID",
       title: post.seoTitle,
       description: post.seoDescription,
-      publishedTime: post.date,
-      modifiedTime: post.updated,
+      publishedTime: toIsoDateTime(post.date),
+      modifiedTime: toIsoDateTime(post.updated),
       authors: [AUTHOR.url],
       tags: post.tags,
     },
@@ -64,8 +64,8 @@ export default async function BlogPostPage({
     "@type": "BlogPosting",
     headline: post.title,
     description: post.description,
-    datePublished: post.date,
-    dateModified: post.updated,
+    datePublished: toIsoDateTime(post.date),
+    dateModified: toIsoDateTime(post.updated),
     inLanguage: "id-ID",
     keywords: post.tags.join(", "),
     url,

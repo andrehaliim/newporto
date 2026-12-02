@@ -144,6 +144,15 @@ export async function getImageSizes(content: string): Promise<Record<string, Ima
   return Object.fromEntries(entries.filter((entry) => entry !== undefined));
 }
 
+/**
+ * "2026-12-01" → "2026-12-01T00:00:00+07:00". Structured data (JSON-LD, Open
+ * Graph) wants a full datetime with a timezone; posts only store the day, so
+ * it is midnight in WIB, where they are written.
+ */
+export function toIsoDateTime(date: string): string {
+  return `${date}T00:00:00+07:00`;
+}
+
 /** "2026-12-01" → "Dec 1, 2026". UTC so the day never shifts with the timezone. */
 export function formatPostDate(date: string): string {
   return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
