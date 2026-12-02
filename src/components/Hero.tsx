@@ -50,11 +50,14 @@ export default function Hero() {
           >
             See Projects <ArrowDown size={16} />
           </a>
+          {/* The navbar's Resume button watches this id and shows once it scrolls away */}
           <a
+            id="hero-resume"
             href={profile.cvURL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-[12px] border border-border bg-canvas px-5 py-3.5 font-sans text-[16px] font-medium text-text transition hover:bg-surface-soft sm:px-6"
+            // text-canvas: white on the deep coral in light mode, near-black on the brighter coral in dark mode
+            className="inline-flex items-center gap-2 rounded-[12px] bg-accent-pink px-5 py-3.5 font-sans text-[16px] font-medium text-canvas transition hover:bg-accent-pink/90 sm:px-6"
           >
             Resume <Download size={16} />
           </a>

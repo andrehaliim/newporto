@@ -205,23 +205,14 @@ export default function ProjectDetailPage({ params }: PageProps) {
         <div className="mx-auto max-w-5xl px-6 h-full">
           <div className="flex h-full items-center justify-between">
             <Link
-              href="/"
-              className="flex items-center gap-1.5 font-sans text-base font-semibold tracking-tight text-text hover:opacity-80"
+              href="/#projects"
+              className="inline-flex items-center gap-2 rounded-[10px] bg-accent px-3.5 py-2 font-sans text-[14px] font-medium text-on-accent transition hover:bg-accent/90"
             >
-              <span>Andre Haliim</span>
-              <span className="h-1.5 w-1.5 rounded-full bg-sig-coral" />
+              <ArrowLeft size={16} />
+              <span>Back to Portfolio</span>
             </Link>
 
-            <div className="flex items-center gap-4">
-              <Link
-                href="/#projects"
-                className="flex items-center gap-2 font-sans text-[14px] font-medium text-text-muted hover:text-text transition-colors"
-              >
-                <ArrowLeft size={16} />
-                <span>Back to Portfolio</span>
-              </Link>
-              <ThemeToggle />
-            </div>
+            <ThemeToggle />
           </div>
         </div>
       </header>
@@ -824,22 +815,6 @@ export default function ProjectDetailPage({ params }: PageProps) {
           </div>
         </div>
       </main>
-
-      {/* Light CTA band at bottom */}
-      <div className="w-full bg-surface-strong border-t border-border">
-        <div className="mx-auto max-w-5xl px-6 py-16 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div>
-            <p className="font-sans text-[24px] font-normal text-text">Interested in more?</p>
-            <p className="mt-1 text-[14px] text-text-muted">Browse all projects or get in touch.</p>
-          </div>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-[12px] bg-accent px-6 py-3.5 font-sans text-[16px] font-medium text-on-accent transition hover:bg-accent/90"
-          >
-            <ArrowLeft size={16} /> Back to Portfolio
-          </Link>
-        </div>
-      </div>
     </div>
   );
 }
