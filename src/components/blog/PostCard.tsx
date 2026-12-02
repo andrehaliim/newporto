@@ -6,7 +6,7 @@ export default function PostCard({ post }: { post: PostMeta }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="group flex h-full flex-col rounded-[10px] border border-border bg-canvas p-5 transition-colors hover:border-border-strong hover:bg-surface-soft"
+      className="group flex h-full flex-col rounded-[10px] border border-accent-pink bg-canvas p-5 transition-colors hover:bg-surface-soft"
     >
       <p className="font-mono text-[12px] text-text-muted">
         {formatPostDate(post.date)}

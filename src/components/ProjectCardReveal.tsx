@@ -4,8 +4,9 @@ import { useRef } from "react";
 import { useInView } from "framer-motion";
 
 interface ProjectCardRevealProps {
-  /** Which column the card sits in; it slides in from that side on sm+ */
-  side: "left" | "right";
+  /** Which column the card sits in; it slides in from that side on sm+.
+   *  "up" rises from below at every width, for middle columns and headings. */
+  side: "left" | "right" | "up";
   /** Seconds to wait, so cards in the same row land together */
   delay?: number;
   children: React.ReactNode;
@@ -16,6 +17,7 @@ interface ProjectCardRevealProps {
 const HIDDEN = {
   left: "motion-safe:opacity-0 motion-safe:translate-y-6 motion-safe:sm:translate-y-0 motion-safe:sm:-translate-x-10",
   right: "motion-safe:opacity-0 motion-safe:translate-y-6 motion-safe:sm:translate-y-0 motion-safe:sm:translate-x-10",
+  up: "motion-safe:opacity-0 motion-safe:translate-y-6",
 };
 
 // Plays once when the card scrolls into view. CSS transitions rather than
