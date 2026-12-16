@@ -94,10 +94,33 @@ export const skills = {
   ],
 };
 
+// Sections of the projects area, in display order. To add one, put it here and
+// give its projects the same category; a section without projects stays hidden.
+export const projectCategories = [
+  {
+    id: "office",
+    title: "Office Work",
+    description: "Flutter apps built for clients at Infonet Global Tech.",
+  },
+  {
+    id: "mobile",
+    title: "Mobile Apps",
+    description: "My own apps, published on Google Play.",
+  },
+  {
+    id: "windows",
+    title: "Windows Apps & Widgets",
+    description: "Desktop tools and Rainmeter skins.",
+  },
+] as const;
+
+export type ProjectCategoryId = (typeof projectCategories)[number]["id"];
+
 export const projects = [
   {
     id: "proj-1",
     name: "gts",
+    category: "office",
     // Accent tone sampled from the app UI, used for icon tiles on the detail page
     tone: "#00b2ea",
     title: "Gold Trading & Sales App",
@@ -205,6 +228,7 @@ export const projects = [
   {
     id: "proj-2",
     name: "afc",
+    category: "office",
     // Accent tone sampled from the app UI, used for icon tiles on the detail page
     tone: "#3b5bdb",
     title: "AutoFleet Capital",
@@ -305,6 +329,7 @@ export const projects = [
   {
     id: "proj-3",
     name: "fika",
+    category: "office",
     // Accent tone sampled from the app UI, used for icon tiles on the detail page
     tone: "#2f6f6b",
     title: "Field Inspection App",
@@ -399,6 +424,7 @@ export const projects = [
   {
     id: "proj-4",
     name: "deenly",
+    category: "mobile",
     // Accent tone sampled from the app UI, used for icon tiles on the detail page
     tone: "#0f5c4a",
     title: "Deenly — Islamic Companion App",
@@ -515,6 +541,7 @@ export const projects = [
   {
     id: "proj-5",
     name: "laundryan",
+    category: "mobile",
     // Accent tone sampled from the app UI, used for icon tiles on the detail page
     tone: "#2b8ac0",
     title: "Laundryan — Laundry Tracker App",
@@ -625,6 +652,7 @@ export const projects = [
   {
     id: "proj-6",
     name: "statefulbar",
+    category: "windows",
     // Accent tone sampled from the screenshot frames, used for icon tiles on the detail page
     tone: "#103a63",
     title: "StatefulBar — Flutter Taskbar Widget for Windows",
@@ -726,12 +754,50 @@ export const projects = [
     featured: false,
     isPersonal: true
   },
+  // Checks every category against projectCategories without widening the inferred types
+] satisfies ({ category: ProjectCategoryId } & Record<string, unknown>)[];
+
+interface MiniProject {
+  name: string;
+  category: ProjectCategoryId;
+  title: string;
+  description: string;
+  /** Backdrop behind the screenshot */
+  tone: string;
+  image: { src: string; width: number; height: number };
+  tech: string[];
+  repoUrl: string;
+}
+
+// Small tools shown as compact cards that open GitHub. They have no detail page,
+// so they live outside `projects`, which also feeds the routes and the sitemap.
+export const miniProjects: MiniProject[] = [
+  {
+    name: "deenly-rainmeter",
+    category: "windows",
+    title: "Deenly for Rainmeter",
+    description: "Prayer times, a countdown and adhan notifications on the Windows desktop.",
+    tone: "#0b3b30",
+    image: { src: "/projects/deenly-rainmeter/widget.png", width: 230, height: 406 },
+    tech: ["Rainmeter", "Lua"],
+    repoUrl: "https://github.com/andrehaliim/deenly-rainmeter",
+  },
+  {
+    name: "drrewnote",
+    category: "windows",
+    title: "drrewnote",
+    description: "Sticky notes that stay on the desktop, out of the taskbar and Alt+Tab.",
+    tone: "#5b616b",
+    image: { src: "/projects/drrewnote/note.png", width: 280, height: 233 },
+    tech: ["Rainmeter", "Lua"],
+    repoUrl: "https://github.com/andrehaliim/drrewnote",
+  },
 ];
 
 // Short facts shown under the hero buttons
 export const heroHighlights = [
   { value: "5+ years", label: "building mobile apps" },
-  { value: `${projects.length} projects`, label: "featured below" },
+  { value: `${projects.length + miniProjects.length} projects`, label: "featured below" },
   { value: "Mobile Dev", label: "Infonet Global Tech" },
 ];
 

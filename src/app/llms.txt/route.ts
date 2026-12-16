@@ -1,4 +1,4 @@
-import { profile, projects } from "@/data/portfolio";
+import { miniProjects, profile, projects } from "@/data/portfolio";
 import { getAllPosts } from "@/lib/blog";
 import { absoluteUrl } from "@/lib/site";
 
@@ -28,6 +28,7 @@ export function GET() {
       (project) =>
         `- [${project.title}](${absoluteUrl(`/projects/${project.name}`)}): ${project.description}`,
     ),
+    ...miniProjects.map((project) => `- [${project.title}](${project.repoUrl}): ${project.description}`),
     "",
     "## Links",
     "",
