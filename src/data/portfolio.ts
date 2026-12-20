@@ -453,18 +453,18 @@ export const projects = [
       "/projects/deenly/store/12_widget.png"
     ],
     screenshotDescription: [
-      "Your worship companion",
-      "Read the Quran your way",
-      "Track your daily prayers",
+      "Your day of worship",
+      "Read & hear the Quran",
+      "Track every prayer",
       "Find the Qibla anywhere",
       "Morning & evening dhikr",
-      "Complete Hijri calendar",
-      "Calculate zakat with ease",
-      "Digital tasbih",
-      "Daily duas",
-      "Find nearby mosques",
-      "Easy on the eyes",
-      "Prayer times at a glance"
+      "Hijri calendar & fasts",
+      "Zakat made simple",
+      "A tasbih in your pocket",
+      "Duas for every moment",
+      "Mosques near you",
+      "Gentle on your eyes",
+      "Next prayer at a glance"
     ],
     descriptionPoints: [
       "Location Aware Prayer Times — Accurate prayer times for where you are or for any city you choose, and they still work without internet.",
