@@ -6,7 +6,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 const APP_NAME = "Deenly";
 const DEVELOPER = "PT Andre Haliim Studio";
 const CONTACT_EMAIL = "contact@andrehaliim.com";
-const EFFECTIVE_DATE = { en: "November 12, 2026", id: "12 November 2026" };
+const EFFECTIVE_DATE = { en: "December 20, 2026", id: "20 Desember 2026" };
 
 export const metadata: Metadata = {
   title: `${APP_NAME} — Privacy Policy`,
@@ -56,7 +56,8 @@ const policies: Policy[] = [
           "Show your city name on the home screen and the home screen widget.",
         ],
         notes: [
-          "The app does not request background location access. Your last known coordinates and city name are saved on your device so prayer times and reminders keep working when GPS is off. You can also pick a city manually instead of using GPS.",
+          "Prayer times are calculated on your device, so your coordinates are not sent to any service to get them. The app does not request background location access. Your last known coordinates and city name are saved on your device so prayer times and reminders keep working when GPS is off.",
+          "You can also choose a city from the list built into the app instead of using GPS; searching that list happens on your device. If you have not shared your location or chosen a city, the app uses a city that matches your device's time zone as an approximate location. The city list comes from GeoNames (geonames.org) and is used under the CC BY 4.0 licence.",
         ],
       },
       {
@@ -65,12 +66,12 @@ const policies: Policy[] = [
           "The app has no server of its own. To provide its features, it sends only the data each feature needs, directly from your device to these services:",
         ],
         points: [
-          "Aladhan API (aladhan.com): your coordinates and time zone, to get the prayer schedule.",
           "Photon by komoot (photon.komoot.io), a search service built on OpenStreetMap data: your coordinates, an area of about 2 km around them and search words such as \"masjid\" or \"mosque\", to find nearby mosques.",
-          "Your device's geocoding service (on Android, usually provided by Google): your coordinates or the city you type, to look up a place name.",
+          "Your device's geocoding service (on Android, usually provided by Google): your coordinates, to look up the name and country of the place. The country is used to choose the prayer time calculation method.",
           "jsDelivr CDN and EveryAyah.com: no personal data, only requests to download Quran text and recitation audio.",
           "gold-api.com and Frankfurter (frankfurter.dev): no personal data, only requests for the current gold and silver prices and the US dollar to rupiah exchange rate, used by the zakat calculator.",
-          "The developer's website (andrehaliim.vercel.app, hosted on Vercel): no personal data, only a request to download a public configuration file with zakat values, Islamic calendar dates and the minimum supported app version. This also happens during the daily background refresh.",
+          "The developer's website (www.andrehaliim.com, hosted on Vercel): no personal data, only a request to download a public configuration file with zakat values, Islamic calendar dates and the minimum supported app version. This also happens during the daily background refresh.",
+          "Google Play (in-app updates and ratings): no personal data from the app. The app asks the Google Play Store on your device whether a newer version is available, and may ask it to show Google's rating prompt. Google Play handles both under Google's privacy policy.",
         ],
         notes: [
           "Like any internet request, these services can see your IP address, and each of them handles data under its own privacy policy. When you open directions to a mosque, the app hands that mosque's location to Google Maps. When you tap \"See more on Google Maps\", the app opens a Google Maps search for mosques, which Google Maps runs around your location using its own location access. In both cases Google Maps works under Google's privacy policy.",
@@ -83,12 +84,13 @@ const policies: Policy[] = [
         ],
         points: [
           "Your saved location: coordinates and city name.",
-          "The downloaded prayer schedule and your prayer time adjustments.",
+          "The prayer schedule calculated on your device, your calculation method and your prayer time adjustments.",
           "Downloaded Quran text and your last-read position.",
           "Your daily prayer checklist progress.",
-          "App preferences: language, theme and notification settings.",
+          "App preferences: language, theme, notification settings and Quran reading settings.",
           "Cached gold and silver prices for the zakat calculator.",
           "The app configuration downloaded from the developer's website.",
+          "A count of the days you opened the app and when an update or rating prompt was last shown, so the app does not ask too often.",
         ],
       },
       {
@@ -100,7 +102,7 @@ const policies: Policy[] = [
       {
         title: "5. Notifications, alarms and the home screen widget",
         paragraphs: [
-          "If you allow notifications, the app schedules local adhan and reminder notifications on your device and re-schedules them after your device restarts. If you also allow the \"Alarms & reminders\" access, they arrive exactly on time; without it, they may arrive a few minutes late. If notifications are blocked in your system settings, the app keeps your reminder choices on the device and schedules them again once you allow notifications. A background task refreshes the prayer schedule once a day using your saved location. The home screen widget shows prayer times and your city name. All of this runs on your device. You can turn notifications off at any time in the app or in your system settings.",
+          "If you allow notifications, the app schedules local adhan and reminder notifications on your device and re-schedules them after your device restarts. If you also allow the \"Alarms & reminders\" access, they arrive exactly on time; without it, they may arrive a few minutes late. If notifications are blocked in your system settings, the app keeps your reminder choices on the device and schedules them again once you allow notifications. A background task recalculates the prayer schedule once a day from your saved location. The home screen widget shows prayer times and your city name. All of this runs on your device. You can turn notifications off at any time in the app or in your system settings.",
         ],
       },
       {
@@ -146,7 +148,7 @@ const policies: Policy[] = [
     intro: `Kebijakan ini menjelaskan bagaimana aplikasi ${APP_NAME} ("aplikasi"), yang dikembangkan oleh ${DEVELOPER}, perseroan yang terdaftar di Indonesia, menangani informasi kamu. Dengan menggunakan aplikasi ini, kamu menyetujui praktik yang dijelaskan di sini.`,
     summaryTitle: "Ringkasnya",
     summary:
-      "Deenly memakai lokasimu hanya untuk menampilkan jadwal sholat, arah kiblat, dan masjid terdekat. Pengaturan dan progresmu tetap ada di perangkatmu. Aplikasi ini tidak punya akun, analytics, iklan, maupun server sendiri, dan datamu tidak pernah dijual.",
+      "Deenly memakai lokasimu hanya untuk menampilkan jadwal shalat, arah kiblat, dan masjid terdekat. Pengaturan dan progresmu tetap ada di perangkatmu. Aplikasi ini tidak punya akun, analytics, iklan, maupun server sendiri, dan datamu tidak pernah dijual.",
     sections: [
       {
         title: "1. Lokasi",
@@ -154,13 +156,14 @@ const policies: Policy[] = [
           "Dengan izinmu, aplikasi membaca lokasi perangkat saat aplikasi sedang digunakan. Lokasi dipakai untuk:",
         ],
         points: [
-          "Menghitung jadwal sholat sesuai tempatmu berada.",
+          "Menghitung jadwal shalat sesuai tempatmu berada.",
           "Mengarahkan kompas kiblat ke Ka'bah.",
           "Mencari masjid di sekitarmu.",
           "Menampilkan nama kota di beranda dan widget layar utama.",
         ],
         notes: [
-          "Aplikasi tidak meminta akses lokasi di latar belakang. Koordinat dan nama kota terakhir disimpan di perangkatmu agar jadwal sholat dan pengingat tetap berjalan saat GPS mati. Kamu juga bisa memilih kota secara manual tanpa GPS.",
+          "Jadwal shalat dihitung di perangkatmu, jadi koordinatmu tidak dikirim ke layanan mana pun untuk mendapatkannya. Aplikasi tidak meminta akses lokasi di latar belakang. Koordinat dan nama kota terakhir disimpan di perangkatmu agar jadwal shalat dan pengingat tetap berjalan saat GPS mati.",
+          "Kamu juga bisa memilih kota dari daftar bawaan aplikasi tanpa GPS; pencarian di daftar itu berjalan di perangkatmu. Jika kamu belum membagikan lokasi atau memilih kota, aplikasi memakai kota yang sesuai dengan zona waktu perangkat sebagai lokasi perkiraan. Daftar kota berasal dari GeoNames (geonames.org) dan dipakai dengan lisensi CC BY 4.0.",
         ],
       },
       {
@@ -169,12 +172,12 @@ const policies: Policy[] = [
           "Aplikasi tidak punya server sendiri. Untuk menjalankan fiturnya, aplikasi hanya mengirim data yang dibutuhkan setiap fitur, langsung dari perangkatmu ke layanan berikut:",
         ],
         points: [
-          "Aladhan API (aladhan.com): koordinat dan zona waktumu, untuk mengambil jadwal sholat.",
           "Photon dari komoot (photon.komoot.io), layanan pencarian berbasis data OpenStreetMap: koordinatmu, area sekitar 2 km di sekitarnya, dan kata pencarian seperti \"masjid\" atau \"mosque\", untuk mencari masjid terdekat.",
-          "Layanan geocoding bawaan perangkat (di Android biasanya disediakan Google): koordinat atau nama kota yang kamu ketik, untuk mencari nama tempat.",
+          "Layanan geocoding bawaan perangkat (di Android biasanya disediakan Google): koordinatmu, untuk mencari nama dan negara tempat tersebut. Negara dipakai untuk memilih metode perhitungan jadwal shalat.",
           "jsDelivr CDN dan EveryAyah.com: tanpa data pribadi, hanya permintaan untuk mengunduh teks Al-Qur'an dan audio murattal.",
           "gold-api.com dan Frankfurter (frankfurter.dev): tanpa data pribadi, hanya permintaan harga emas dan perak terkini serta kurs dolar AS ke rupiah, untuk kalkulator zakat.",
-          "Website developer (andrehaliim.vercel.app, di-hosting oleh Vercel): tanpa data pribadi, hanya permintaan untuk mengunduh file konfigurasi publik berisi nilai zakat, tanggal kalender Hijriah, dan versi minimum aplikasi yang didukung. Ini juga terjadi saat pembaruan harian di latar belakang.",
+          "Website developer (www.andrehaliim.com, di-hosting oleh Vercel): tanpa data pribadi, hanya permintaan untuk mengunduh file konfigurasi publik berisi nilai zakat, tanggal kalender Hijriah, dan versi minimum aplikasi yang didukung. Ini juga terjadi saat pembaruan harian di latar belakang.",
+          "Google Play (pembaruan dan penilaian di dalam aplikasi): tanpa data pribadi dari aplikasi. Aplikasi menanyakan ke Google Play Store di perangkatmu apakah ada versi yang lebih baru, dan dapat memintanya menampilkan dialog penilaian dari Google. Keduanya ditangani Google Play sesuai kebijakan privasi Google.",
         ],
         notes: [
           "Seperti permintaan internet pada umumnya, layanan tersebut dapat melihat alamat IP kamu, dan masing-masing menangani data sesuai kebijakan privasinya sendiri. Saat kamu membuka petunjuk arah ke masjid, aplikasi meneruskan lokasi masjid tersebut ke Google Maps. Saat kamu mengetuk \"Lihat lebih banyak di Google Maps\", aplikasi membuka pencarian masjid di Google Maps, yang dijalankan Google Maps di sekitar lokasimu dengan akses lokasinya sendiri. Dalam kedua hal ini Google Maps berjalan sesuai kebijakan privasi Google.",
@@ -187,12 +190,13 @@ const policies: Policy[] = [
         ],
         points: [
           "Lokasi tersimpan: koordinat dan nama kota.",
-          "Jadwal sholat yang diunduh dan penyesuaian waktu sholat milikmu.",
+          "Jadwal shalat yang dihitung di perangkat, metode perhitunganmu, dan penyesuaian waktu shalat milikmu.",
           "Teks Al-Qur'an yang diunduh dan posisi terakhir membaca.",
-          "Progres checklist sholat harian.",
-          "Preferensi aplikasi: bahasa, tema, dan pengaturan notifikasi.",
+          "Progres checklist shalat harian.",
+          "Preferensi aplikasi: bahasa, tema, pengaturan notifikasi, dan pengaturan baca Al-Qur'an.",
           "Harga emas dan perak tersimpan untuk kalkulator zakat.",
           "Konfigurasi aplikasi yang diunduh dari website developer.",
+          "Jumlah hari kamu membuka aplikasi dan kapan dialog pembaruan atau penilaian terakhir ditampilkan, agar aplikasi tidak terlalu sering bertanya.",
         ],
       },
       {
@@ -204,7 +208,7 @@ const policies: Policy[] = [
       {
         title: "5. Notifikasi, alarm, dan widget layar utama",
         paragraphs: [
-          "Jika kamu mengizinkan notifikasi, aplikasi menjadwalkan notifikasi adzan dan pengingat secara lokal di perangkat, dan menjadwalkannya ulang setelah perangkat dinyalakan ulang. Jika kamu juga mengizinkan akses \"Alarm & pengingat\", notifikasi datang tepat waktu; tanpa akses itu, notifikasi bisa telat beberapa menit. Jika notifikasi diblokir di pengaturan sistem, aplikasi tetap menyimpan pilihan pengingatmu di perangkat dan menjadwalkannya lagi setelah notifikasi diizinkan. Sebuah tugas latar belakang memperbarui jadwal sholat sekali sehari menggunakan lokasi tersimpan. Widget layar utama menampilkan jadwal sholat dan nama kotamu. Semua ini berjalan di perangkatmu. Kamu bisa mematikan notifikasi kapan saja dari aplikasi atau pengaturan sistem.",
+          "Jika kamu mengizinkan notifikasi, aplikasi menjadwalkan notifikasi adzan dan pengingat secara lokal di perangkat, dan menjadwalkannya ulang setelah perangkat dinyalakan ulang. Jika kamu juga mengizinkan akses \"Alarm & pengingat\", notifikasi datang tepat waktu; tanpa akses itu, notifikasi bisa telat beberapa menit. Jika notifikasi diblokir di pengaturan sistem, aplikasi tetap menyimpan pilihan pengingatmu di perangkat dan menjadwalkannya lagi setelah notifikasi diizinkan. Sebuah tugas latar belakang menghitung ulang jadwal shalat sekali sehari dari lokasi tersimpan. Widget layar utama menampilkan jadwal shalat dan nama kotamu. Semua ini berjalan di perangkatmu. Kamu bisa mematikan notifikasi kapan saja dari aplikasi atau pengaturan sistem.",
         ],
       },
       {
