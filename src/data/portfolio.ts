@@ -549,45 +549,41 @@ export const projects = [
       "A personal laundry tracker that catalogs your clothes and checks every item in and out, so nothing goes missing.",
     overview: [
       "Laundryan began with the small frustrations of using a laundry service. A shirt goes missing and you only notice days later, or someone else's socks come back in your bag. The receipt usually shows only the weight, so nobody can say which pieces went in. The app records every item you drop off and checks each one back in when you pick it up.",
-      "It keeps a wardrobe catalog, saves each drop-off as a session and checks every piece back in at pickup as returned, lost or swapped. All of it lives in a local SQLite database, so the app always knows what is at home, in the wash or missing, and it works offline. If something is missing, it writes the WhatsApp message to the laundry for you, and reminders follow the device's timezone so they arrive before the laundry is ready.",
+      "Version 2 is drawn as three rooms. The closet holds your clothes by category, the washer is where you load a wash and slide to start, and the laundry gives each wash its own machine, up to nine at once. At pickup you set how many of each piece came back and mark the rest as lost or swapped. All of it lives in a local SQLite database, so the app works offline, and reminders follow the device's timezone so they arrive before the laundry is ready.",
       "This is my own project, and I keep it updated myself. If you have ever lost a sock to the laundry, download it from Google Play and try it on your next load."
     ],
     image: "/projects/laundryan/logo.png",
     screenshotStyle: "store",
     screenshots: [
-      "/projects/laundryan/store/01_sessions.png",
+      "/projects/laundryan/store/01_laundry.png",
       "/projects/laundryan/store/02_checklist.png",
-      "/projects/laundryan/store/03_summary_whatsapp.png",
-      "/projects/laundryan/store/04_session_detail.png",
-      "/projects/laundryan/store/05_report_missing.png",
-      "/projects/laundryan/store/06_wardrobe.png",
-      "/projects/laundryan/store/07_add_item.png",
-      "/projects/laundryan/store/08_add_session.png",
-      "/projects/laundryan/store/09_categories.png",
-      "/projects/laundryan/store/10_sessions_dark.png"
+      "/projects/laundryan/store/03_closet.png",
+      "/projects/laundryan/store/04_category.png",
+      "/projects/laundryan/store/05_washer.png",
+      "/projects/laundryan/store/06_wash_detail.png",
+      "/projects/laundryan/store/07_history.png",
+      "/projects/laundryan/store/08_laundry_dark.png"
     ],
     screenshotDescription: [
       "Never lose laundry again",
       "Check items at pickup",
-      "Missing items? One tap",
-      "Know when it's ready",
-      "Flag lost or swapped",
       "Your closet, cataloged",
       "Add clothes in seconds",
-      "Never miss pickup time",
-      "Categories your way",
+      "Fill the machine, slide to start",
+      "Know when it's ready",
+      "Missing something? It's on record",
       "Easy on the eyes at night"
     ],
     descriptionPoints: [
-      "Wardrobe Catalog — Add clothes with a photo (camera or gallery), category, quantity and notes, then search and filter them by name or category.",
-      "Laundry Sessions — Each drop-off becomes a session with the laundry’s name, address, WhatsApp number, drop-off date and estimated ready time. A live status moves on its own from Dropped → Washing → Ready for Pickup → Verified.",
-      "Pickup Verification Checklist — Check items back in one by one, enter partial quantities, and mark pieces as Returned, Lost or Swapped. The wardrobe updates its available stock automatically.",
-      "Lost Item Tracking — Unresolved items stay flagged in history until you mark them Found or Permanently lost, so your wardrobe count stays accurate.",
-      "WhatsApp & Call Shortcuts — One tap opens WhatsApp with a pre-written message listing the missing items, or calls the laundry directly.",
-      "Ready Reminders — An optional notification fires 2 hours before the estimated ready time, scheduled against the device’s local timezone. If notifications are blocked, the app says so and links to system settings.",
-      "Custom Categories — Built-in categories (T-shirt, Shirt, Outerwear, Pants, Socks and more), plus your own categories with custom icons.",
+      "Digital Closet — Save clothes with a photo (camera or gallery), name and quantity. Each category has its own spot on the rail, shelves or drawers, and you can hold and drag to rearrange them.",
+      "Slide to Start — Tap clothes or drag them into the machine, set when they will be ready, then slide to start the wash.",
+      "Nine Machines — Follow up to nine washes at once. Each one moves on its own from Dropped → Washing → Ready, and its machine is animated to match.",
+      "Pickup Checklist — Set how many of each item came back and mark the rest Lost or Swapped. The closet updates its counts automatically.",
+      "Lost Item Tracking — Lost and swapped items stay flagged in History until you settle them, so your closet count stays accurate.",
+      "Ready Reminders — An optional notification fires 2 hours before the ready time, scheduled against the device’s local timezone. If notifications are blocked, the app says so and links to system settings.",
+      "Custom Categories — Built-in categories (T-shirt, Shirt, Hoodie, Long pants, Socks and more), plus your own categories with the icon you like.",
       "Multi Language Support — Full EN/ID localization using Flutter’s ARB-based system, with plural-aware strings.",
-      "Dark Mode — A soft, theme-aware UI with a matching native splash screen for both light and dark themes."
+      "Dark Mode — The three rooms get a softer night look, with a matching native splash screen for both light and dark themes."
     ],
     componentsUsed: [
       {
@@ -627,7 +623,7 @@ export const projects = [
       },
       {
         name: "url_launcher",
-        type: "WhatsApp & Phone Call Integration",
+        type: "Privacy Policy & Settings Links",
         url: "https://pub.dev/packages/url_launcher"
       },
       {

@@ -6,7 +6,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 const APP_NAME = "Laundryan";
 const DEVELOPER = "PT Andre Haliim Studio";
 const CONTACT_EMAIL = "contact@andrehaliim.com";
-const EFFECTIVE_DATE = { en: "November 12, 2026", id: "12 November 2026" };
+const EFFECTIVE_DATE = { en: "December 24, 2026", id: "24 Desember 2026" };
 
 export const metadata: Metadata = {
   title: `${APP_NAME} — Privacy Policy`,
@@ -49,10 +49,11 @@ const policies: Policy[] = [
           "To work as a laundry tracker, the app stores the following information locally in a private database on your device:",
         ],
         points: [
-          "Wardrobe items: name, category, quantity, notes and an optional photo.",
-          "Laundry sessions: the laundry's name, address and phone/WhatsApp number, drop-off date, estimated ready time and the items you sent.",
+          "Clothes in your closet: name, category, quantity and an optional photo.",
+          "Washes: name, start date, ready time, reminder setting and the items you sent.",
           "Pickup checklist results: which items were returned, lost or swapped.",
-          "App preferences: language, theme and notification settings.",
+          "App preferences: language and theme.",
+          "Data from version 1, if you updated from it: the laundry's name, address and phone/WhatsApp number, and notes on your clothes. Version 2 no longer asks for these, but what you saved earlier stays in the database on your device.",
         ],
       },
       {
@@ -64,7 +65,7 @@ const policies: Policy[] = [
       {
         title: "3. Photos, camera and gallery",
         paragraphs: [
-          "When you choose to add a photo to a wardrobe item, the app opens your device's camera or photo picker. Only the photo you select or take is copied into the app's private storage. The app does not access any other photos on your device.",
+          "When you choose to add a photo to an item in your closet, the app opens your device's camera or photo picker. Only the photo you select or take is copied into the app's private storage. The app does not access any other photos on your device.",
         ],
       },
       {
@@ -74,37 +75,31 @@ const policies: Policy[] = [
         ],
       },
       {
-        title: "5. WhatsApp and phone calls",
+        title: "5. Data retention and deletion",
         paragraphs: [
-          "When you tap the WhatsApp or call button, the app hands a pre-written message or the phone number over to WhatsApp or your phone app. Nothing is sent until you confirm it there. Any message you send is then handled by that app under its own privacy policy.",
+          "Your data stays on your device until you delete it. You can delete clothes and categories inside the app. Clothes that were part of a past wash are removed from your closet but stay in your History. You can also remove all data at once by clearing the app's storage in your system settings or uninstalling the app. Because we hold no copy of your data, we cannot recover it for you once it is deleted.",
         ],
       },
       {
-        title: "6. Data retention and deletion",
-        paragraphs: [
-          "Your data stays on your device until you delete it. You can delete wardrobe items and categories inside the app, or remove all data at once by clearing the app's storage in your system settings or uninstalling the app. Because we hold no copy of your data, we cannot recover it for you once it is deleted.",
-        ],
-      },
-      {
-        title: "7. Backups",
+        title: "6. Backups",
         paragraphs: [
           "If your device's system backup (for example Google backup) is turned on, the operating system may include the app's data in your personal device backup. That backup is managed by your device provider under their privacy policy, not by the developer.",
         ],
       },
       {
-        title: "8. Children's privacy",
+        title: "7. Children's privacy",
         paragraphs: [
           "The app is not directed at children under 13 and does not knowingly collect any information from them. Since the app collects no personal data at all, no child's data is collected either.",
         ],
       },
       {
-        title: "9. Changes to this policy",
+        title: "8. Changes to this policy",
         paragraphs: [
           "If this policy changes, the updated version will be published on this page with a new effective date. We encourage you to review it from time to time.",
         ],
       },
     ],
-    contactTitle: "10. Contact",
+    contactTitle: "9. Contact",
     contactText:
       "If you have any questions about this privacy policy, contact the developer at",
   },
@@ -124,10 +119,11 @@ const policies: Policy[] = [
           "Agar bisa berfungsi sebagai pencatat laundry, aplikasi menyimpan informasi berikut secara lokal di database privat pada perangkatmu:",
         ],
         points: [
-          "Item lemari: nama, kategori, jumlah, catatan, dan foto (opsional).",
-          "Sesi laundry: nama, alamat, dan nomor telepon/WhatsApp laundry, tanggal antar, perkiraan waktu selesai, serta item yang dikirim.",
+          "Pakaian di lemari: nama, kategori, jumlah, dan foto (opsional).",
+          "Cucian: nama, tanggal mulai, waktu siap, pengaturan pengingat, serta item yang dikirim.",
           "Hasil checklist pengambilan: item yang kembali, hilang, atau tertukar.",
-          "Preferensi aplikasi: bahasa, tema, dan pengaturan notifikasi.",
+          "Preferensi aplikasi: bahasa dan tema.",
+          "Data dari versi 1, jika kamu memperbarui dari versi itu: nama, alamat, dan nomor telepon/WhatsApp laundry, serta catatan pakaian. Versi 2 tidak lagi memintanya, tetapi data yang sudah kamu simpan tetap ada di database pada perangkatmu.",
         ],
       },
       {
@@ -139,7 +135,7 @@ const policies: Policy[] = [
       {
         title: "3. Foto, kamera, dan galeri",
         paragraphs: [
-          "Saat kamu menambahkan foto ke item lemari, aplikasi membuka kamera atau pemilih foto bawaan perangkat. Hanya foto yang kamu pilih atau ambil yang disalin ke penyimpanan privat aplikasi. Aplikasi tidak mengakses foto lain di perangkatmu.",
+          "Saat kamu menambahkan foto ke pakaian di lemari, aplikasi membuka kamera atau pemilih foto bawaan perangkat. Hanya foto yang kamu pilih atau ambil yang disalin ke penyimpanan privat aplikasi. Aplikasi tidak mengakses foto lain di perangkatmu.",
         ],
       },
       {
@@ -149,37 +145,31 @@ const policies: Policy[] = [
         ],
       },
       {
-        title: "5. WhatsApp dan panggilan telepon",
+        title: "5. Penyimpanan dan penghapusan data",
         paragraphs: [
-          "Saat kamu menekan tombol WhatsApp atau telepon, aplikasi meneruskan pesan yang sudah disiapkan atau nomor telepon ke WhatsApp atau aplikasi telepon. Tidak ada yang terkirim sampai kamu mengonfirmasinya di sana. Pesan yang kamu kirim kemudian ditangani oleh aplikasi tersebut sesuai kebijakan privasinya sendiri.",
+          "Datamu tetap ada di perangkat sampai kamu menghapusnya. Kamu bisa menghapus pakaian dan kategori di dalam aplikasi. Pakaian yang pernah masuk cucian akan hilang dari lemari, tetapi tetap tercatat di Riwayat. Kamu juga bisa menghapus semua data sekaligus dengan membersihkan penyimpanan aplikasi di pengaturan sistem atau meng-uninstall aplikasi. Karena kami tidak menyimpan salinan datamu, data yang sudah dihapus tidak bisa kami pulihkan.",
         ],
       },
       {
-        title: "6. Penyimpanan dan penghapusan data",
-        paragraphs: [
-          "Datamu tetap ada di perangkat sampai kamu menghapusnya. Kamu bisa menghapus item lemari dan kategori di dalam aplikasi, atau menghapus semua data sekaligus dengan membersihkan penyimpanan aplikasi di pengaturan sistem atau meng-uninstall aplikasi. Karena kami tidak menyimpan salinan datamu, data yang sudah dihapus tidak bisa kami pulihkan.",
-        ],
-      },
-      {
-        title: "7. Cadangan (backup)",
+        title: "6. Cadangan (backup)",
         paragraphs: [
           "Jika backup sistem di perangkatmu (misalnya Google backup) aktif, sistem operasi dapat menyertakan data aplikasi dalam backup pribadi perangkatmu. Backup tersebut dikelola oleh penyedia perangkatmu sesuai kebijakan privasinya, bukan oleh developer.",
         ],
       },
       {
-        title: "8. Privasi anak",
+        title: "7. Privasi anak",
         paragraphs: [
           "Aplikasi ini tidak ditujukan untuk anak di bawah 13 tahun dan tidak dengan sengaja mengumpulkan informasi dari mereka. Karena aplikasi sama sekali tidak mengumpulkan data pribadi, data anak juga tidak dikumpulkan.",
         ],
       },
       {
-        title: "9. Perubahan kebijakan",
+        title: "8. Perubahan kebijakan",
         paragraphs: [
           "Jika kebijakan ini berubah, versi terbarunya akan dipublikasikan di halaman ini dengan tanggal berlaku yang baru. Kami menyarankan kamu memeriksanya secara berkala.",
         ],
       },
     ],
-    contactTitle: "10. Kontak",
+    contactTitle: "9. Kontak",
     contactText:
       "Jika ada pertanyaan tentang kebijakan privasi ini, hubungi developer di",
   },
